@@ -2,68 +2,242 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c1714">
 <title>Mr. Brás Steak House</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../comum/mvp.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.jpg">
+<link rel="stylesheet" href="../comum/nt-core.css">
 <style>
-:root{--bg:#141210;--surface:#1f1b18;--text:#f3ece3;--muted:#a99d8f;--accent:#d4924a;--accent-ink:#1a120a;--line:#332c26;--radius:12px;
-  --font-display:'Playfair Display',serif;--font-body:'Inter',system-ui,sans-serif}
-input[type=date]{color-scheme:dark}
+:root{
+  --carvao:#1c1714;--carvao-2:#272019;--osso:#f2e9dd;--fumaca:#a39589;--fio:#3a3029;--brasa:#f0682c;--latao:#c9a064;
+  --nt-bg:var(--carvao);--nt-surface:var(--carvao-2);--nt-text:var(--osso);--nt-muted:var(--fumaca);--nt-line:var(--fio);
+  --nt-accent:var(--brasa);--nt-ink:#1d0b03;--nt-radius:6px;--nt-font:'Instrument Sans',system-ui,sans-serif;
+  --nt-title-font:800 28px/1.1 'Bodoni Moda',serif;
+  --serif:'Bodoni Moda',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--carvao);color:var(--osso);font:16px/1.6 var(--nt-font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+.g{padding-inline:20px;max-width:1120px;margin-inline:auto}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero>img{position:absolute;left:0;top:0;width:100%;height:min(80svh,760px);object-fit:cover;object-position:50% 60%;z-index:-3;transform:scale(1.06);transform-origin:50% 0;-webkit-mask-image:linear-gradient(#000 72%,transparent 96%);mask-image:linear-gradient(#000 72%,transparent 96%);animation:respira 9s ease-out forwards}
+@keyframes respira{to{transform:scale(1)}}
+.hero::after{content:'';position:absolute;left:0;top:0;width:100%;height:min(80svh,760px);z-index:-2;background:radial-gradient(120% 80% at 50% 30%,rgba(28,23,20,0),rgba(28,23,20,.6) 75%),linear-gradient(180deg,rgba(28,23,20,.15) 40%,var(--carvao) 99%)}
+#brasas{position:absolute;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%}
+.topo{display:grid;gap:34px;align-items:end;padding-top:min(46svh,400px);padding-bottom:20px}
+.topo>*{min-width:0}
+.selo{display:inline-flex;align-items:center;gap:10px;color:var(--latao);font-weight:600;font-size:14px}
+.selo::before{content:'';width:28px;height:1px;background:currentColor}
+h1{font:800 clamp(68px,16vw,190px)/.86 var(--serif);letter-spacing:-.035em;margin:16px 0 0;font-variation-settings:'opsz' 96}
+h1 em{display:block;font-style:italic;font-weight:500;font-size:.34em;letter-spacing:0;color:var(--latao);margin-top:.25em}
+.lede{max-width:34ch;margin-top:20px;font-size:clamp(17px,2.2vw,20px);color:#e4d9cb}
+
+/* ---------- bilhete de reserva ---------- */
+.bilhete{background:rgba(39,32,25,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--fio);border-top:3px solid var(--brasa);padding:26px 20px 24px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);overflow:hidden}
+.bilhete h2{font:800 30px/1.1 var(--serif)}
+.bilhete .sub{color:var(--fumaca);margin:6px 0 22px;font-size:15px}
+.bilhete .nt-chips{margin:0 -20px;padding:2px 20px 4px}
+.bilhete .nt-chip{border-radius:4px}
+@media (min-width:980px){
+  .topo{grid-template-columns:1fr 450px;padding-top:150px;padding-bottom:40px;gap:48px}
+  .hero>img,.hero::after{height:100%}
+  .titulo{padding-bottom:30px}
+  h1{font-size:clamp(96px,10.5vw,150px)}
+}
+
+/* ---------- cortes ---------- */
+.depois{margin-top:96px}
+.sec-t{font:800 clamp(38px,6vw,64px)/1 var(--serif);letter-spacing:-.025em}
+.sec-s{color:var(--fumaca);margin-top:10px;max-width:46ch}
+.cortes{display:grid;gap:34px;margin-top:40px}
+.cortes figure img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.cortes figcaption{font-size:13px;color:var(--fumaca);margin-top:8px}
+.corte{display:grid;grid-template-columns:1fr auto;gap:2px 18px;padding:20px 0;border-bottom:1px solid var(--fio)}
+.corte:first-child{border-top:1px solid var(--fio)}
+.corte h3{font:800 28px/1.1 var(--serif);letter-spacing:-.01em}
+.corte .peso{color:var(--latao);font-weight:600;font-size:14px;align-self:center}
+.corte p{grid-column:1;color:var(--fumaca);font-size:15px;max-width:40ch}
+.corte .v{grid-row:1/3;grid-column:2;font:800 24px/1 var(--serif);align-self:center;font-variant-numeric:lining-nums}
+.corte .t{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+@media (min-width:900px){.cortes{grid-template-columns:1fr 1.1fr;align-items:start}.cortes figure{position:sticky;top:30px}}
+
+/* ---------- ponto ---------- */
+.ponto{margin-top:84px}
+.escala{display:grid;grid-template-columns:repeat(5,1fr);margin-top:28px;border-radius:4px;overflow:hidden}
+.escala button{border:0;height:84px;cursor:pointer;position:relative;color:transparent;font:0/0 a}
+.escala button[aria-pressed=true]{outline:3px solid var(--osso);outline-offset:-3px;z-index:1}
+.escala-r{display:grid;grid-template-columns:repeat(5,1fr);font-size:13px;color:var(--fumaca);margin-top:10px;text-align:center}
+.escala-r span.on{color:var(--osso);font-weight:700}
+.ponto-d{margin-top:22px;font:500 clamp(20px,3vw,26px)/1.35 var(--serif);max-width:36ch;min-height:3em}
+
+/* ---------- fogo ---------- */
+.fogo{position:relative;margin-top:96px;min-height:440px;display:grid;align-items:center;overflow:hidden;isolation:isolate}
+.fogo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.fogo::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--carvao),rgba(28,23,20,.35) 35%,rgba(28,23,20,.35) 65%,var(--carvao))}
+.fogo p{font:italic 500 clamp(34px,7vw,76px)/1.05 var(--serif);max-width:14ch;letter-spacing:-.02em}
+
+/* ---------- acompanhamentos ---------- */
+.mesa{display:grid;gap:44px;margin-top:84px}
+.mesa h3{font:800 26px/1.1 var(--serif);margin-bottom:10px}
+.mesa li{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--fio)}
+.mesa li span:last-child{font-variant-numeric:tabular-nums;color:var(--latao);font-weight:600}
+@media (min-width:760px){.mesa{grid-template-columns:repeat(3,1fr)}}
+
+.info{display:grid;gap:30px;margin-top:96px;padding:40px 0 110px;border-top:1px solid var(--fio)}
+.info dt{color:var(--fumaca);font-size:14px}
+.info dd{font-size:18px;margin-bottom:16px}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.links a{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border:1px solid var(--fio);color:var(--osso);text-decoration:none;font-weight:600;border-radius:4px}
+.links a:first-child{background:var(--osso);color:var(--carvao);border-color:var(--osso)}
+.rodape{font-size:13px;color:var(--fumaca);padding-bottom:80px}
+@media (min-width:760px){.info{grid-template-columns:1fr 1fr;align-items:end}}
 </style>
 </head>
 <body>
-<div id="app"></div>
+
+<header class="hero">
+  <img src="img/hero.jpg" alt="Carne ao ponto sendo fatiada na tábua" fetchpriority="high">
+  <canvas id="brasas" aria-hidden="true"></canvas>
+  <div class="g topo">
+    <div class="titulo">
+      <span class="selo">Mercado de São Brás · varanda do 2º mezanino</span>
+      <h1>Mr. Brás<em>steak house</em></h1>
+      <p class="lede">Cortes na brasa, com vista para a praça. Reserve sua mesa em três toques.</p>
+    </div>
+    <section class="bilhete" aria-labelledby="t-res" id="reservar">
+      <h2 id="t-res">Reserve sua mesa</h2>
+      <p class="sub">A varanda costuma lotar no jantar de sexta e sábado.</p>
+      <div id="reserva"></div>
+    </section>
+  </div>
+</header>
+
+<main class="g depois">
+  <section aria-labelledby="t-cortes">
+    <h2 class="sec-t" id="t-cortes">Os cortes</h2>
+    <p class="sec-s">Maturados, porcionados aqui e grelhados no carvão. Todos acompanham duas guarnições.</p>
+    <div class="cortes">
+      <figure><img src="img/cortes.jpg" alt="Três bifes de ancho crus sobre a tábua" loading="lazy"><figcaption>Ancho, chorizo e picanha chegam inteiros e são porcionados na casa.</figcaption></figure>
+      <div id="cortes"></div>
+    </div>
+  </section>
+
+  <section class="ponto" aria-labelledby="t-ponto">
+    <h2 class="sec-t" id="t-ponto">No seu ponto</h2>
+    <p class="sec-s">Toque na cor para ver como a carne chega à mesa.</p>
+    <div class="escala" id="escala" role="group" aria-label="Ponto da carne"></div>
+    <div class="escala-r" id="escala-r"></div>
+    <p class="ponto-d" id="ponto-d" aria-live="polite"></p>
+  </section>
+</main>
+
+<section class="fogo">
+  <img src="img/fogo.jpg" alt="Chamas altas na churrasqueira" loading="lazy">
+  <div class="g"><p>Carvão, sal grosso e paciência.</p></div>
+</section>
+
+<main class="g">
+  <div class="mesa">
+    <div><h3>Entradas</h3><ul>
+      <li><span>Provoleta na brasa</span><span>R$ 39</span></li>
+      <li><span>Carpaccio da casa</span><span>R$ 46</span></li>
+      <li><span>Linguiça artesanal</span><span>R$ 34</span></li></ul></div>
+    <div><h3>Guarnições</h3><ul>
+      <li><span>Farofa de castanha-do-pará</span><span>R$ 22</span></li>
+      <li><span>Arroz biro-biro</span><span>R$ 24</span></li>
+      <li><span>Batata rústica</span><span>R$ 22</span></li></ul></div>
+    <div><h3>Para fechar</h3><ul>
+      <li><span>Petit gâteau de cupuaçu</span><span>R$ 32</span></li>
+      <li><span>Taça de vinho tinto</span><span>R$ 34</span></li>
+      <li><span>Chope 400 ml</span><span>R$ 16</span></li></ul></div>
+  </div>
+
+  <section class="info" aria-labelledby="t-onde">
+    <div>
+      <h2 class="sec-t" id="t-onde" style="margin-bottom:22px">Onde fica</h2>
+      <dl>
+        <dt>Endereço</dt><dd>Mercado de São Brás, 2º mezanino<br>Praça Lauro Sodré, São Brás, Belém</dd>
+        <dt>Grupos e aniversários</dt><dd>Até 20 pessoas, com reserva antecipada</dd>
+      </dl>
+    </div>
+    <div class="links">
+      <a href="#reservar">Reservar mesa</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Mercado+de+S%C3%A3o+Br%C3%A1s+Bel%C3%A9m" target="_blank" rel="noopener">Abrir no mapa</a>
+    </div>
+  </section>
+  <footer class="rodape">Site feito pela NTECH · fotos ilustrativas (Unsplash)</footer>
+</main>
+
+<script src="../comum/nt-core.js"></script>
 <script>
-window.MVP = {
-  id: 'mrbras',
-  nome: 'Mr. Brás Steak House',
-  local: 'Mercado de São Brás · varanda com vista',
-  slogan: 'Cortes na brasa com vista para a praça. Reserve sua mesa em 30 segundos.',
-  whatsapp: '5591982309268', // trocar pelo WhatsApp do restaurante
-  abre: 11, fecha: 22,
-  abas: [['reserva', 'Reservar mesa'], ['cardapio', 'Cardápio'], ['info', 'Como chegar']],
-  reserva: {
-    titulo: 'Reserve sua mesa',
-    texto: 'Escolha o dia, o horário e onde quer sentar. Confirmamos pelo WhatsApp.',
-    horarios: ['12:00', '12:30', '13:00', '13:30', '14:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00'],
-    max: 20,
-    areas: ['Varanda com vista', 'Salão climatizado', 'Tanto faz'],
-    ocasioes: ['Aniversário', 'Jantar a dois', 'Almoço de negócios', 'Comemoração em grupo']
-  },
-  categorias: [
-    { nome: 'Entradas', itens: [
-      { e: '🧀', n: 'Provoleta na brasa', d: 'Com orégano e azeite', p: 39 },
-      { e: '🥩', n: 'Carpaccio da casa', d: 'Alcaparras, parmesão e rúcula', p: 46 },
-      { e: '🍢', n: 'Linguiça artesanal', d: 'Com vinagrete e farofa', p: 34 }
-    ]},
-    { nome: 'Cortes (400 g)', itens: [
-      { e: '🥩', n: 'Picanha', d: 'Acompanha 2 guarnições', p: 129 },
-      { e: '🥩', n: 'Ancho', d: 'Acompanha 2 guarnições', p: 139 },
-      { e: '🥩', n: 'Bife de chorizo', d: 'Acompanha 2 guarnições', p: 119 },
-      { e: '🍖', n: 'T-bone (600 g)', d: 'Para dividir · 2 guarnições', p: 169 }
-    ]},
-    { nome: 'Guarnições', itens: [
-      { e: '🍟', n: 'Batata rústica', p: 22 },
-      { e: '🍚', n: 'Arroz biro-biro', p: 24 },
-      { e: '🌰', n: 'Farofa de castanha-do-pará', p: 22 },
-      { e: '🥗', n: 'Salada da casa', p: 26 }
-    ]},
-    { nome: 'Sobremesas e bebidas', itens: [
-      { e: '🍫', n: 'Petit gâteau de cupuaçu', p: 32 },
-      { e: '🍷', n: 'Taça de vinho tinto', p: 34 },
-      { e: '🍺', n: 'Chope 400 ml', p: 16 }
-    ]}
-  ],
-  info: {
-    endereco: 'Mercado de São Brás, 2º mezanino · Praça Lauro Sodré, São Brás, Belém',
-    horario: 'Almoço e jantar · confirme os dias no WhatsApp',
-    extras: [['🎂', 'Eventos', 'Grupos de até 20 pessoas com reserva antecipada']]
-  }
+NT.init({ id: 'mrbras', nome: 'Mr. Brás Steak House', whatsapp: '5591982309268' });
+NT.reserva(document.getElementById('reserva'), {
+  horarios: ['12:00', '12:30', '13:00', '13:30', '19:00', '19:30', '20:00', '20:30', '21:00'], horaPadrao: 5, max: 20,
+  areas: ['Varanda com vista', 'Salão climatizado', 'Tanto faz'],
+  ocasioes: ['Aniversário', 'Jantar a dois', 'Negócios', 'Comemoração'],
+  obs: 'Bolo, cadeirinha, restrição…'
+});
+
+const CORTES = [
+  { n: 'Picanha', g: '400 g', d: 'A capa de gordura derrete na brasa e sela o suco.', p: 129 },
+  { n: 'Ancho', g: '400 g', d: 'O miolo do contrafilé, bem marmorizado e macio.', p: 139 },
+  { n: 'Bife de chorizo', g: '400 g', d: 'Alto, firme e com sabor intenso de carne.', p: 119 },
+  { n: 'T-bone', g: '600 g', d: 'Filé e contrafilé no mesmo osso. Bom para dividir.', p: 169 },
+  { n: 'Fraldinha', g: '450 g', d: 'Fibras longas, servida fatiada contra o grão.', p: 98 }
+];
+document.getElementById('cortes').innerHTML = CORTES.map(c => `
+  <div class="corte"><div class="t"><h3>${c.n}</h3><span class="peso">${c.g}</span></div><span class="v">${NT.brl(c.p).replace(',00', '')}</span><p>${c.d}</p></div>`).join('');
+
+const PONTOS = [
+  { n: 'Mal passada', c: '#b8323f', d: 'Por dentro vermelha e fria no centro. Para quem gosta do sabor puro da carne.' },
+  { n: 'Ao ponto para mal', c: '#d0545a', d: 'Centro rosado e quente, bem suculenta. É como o chef recomenda a picanha.' },
+  { n: 'Ao ponto', c: '#c8766a', d: 'Rosado só no meio, firme por fora. O ponto mais pedido da casa.' },
+  { n: 'Ao ponto para bem', c: '#9b6a55', d: 'Quase sem rosado, ainda macia. Boa para a fraldinha.' },
+  { n: 'Bem passada', c: '#6e4d3c', d: 'Toda cozida por dentro. Peça o ancho, que segura melhor a suculência.' }
+];
+const esc = document.getElementById('escala'), escR = document.getElementById('escala-r'), pd = document.getElementById('ponto-d');
+esc.innerHTML = PONTOS.map((p, i) => `<button style="background:${p.c}" aria-pressed="${i === 1}" data-i="${i}">${p.n}</button>`).join('');
+escR.innerHTML = PONTOS.map((p, i) => `<span${i === 1 ? ' class="on"' : ''}>${p.n}</span>`).join('');
+const marca = i => {
+  esc.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+  escR.querySelectorAll('span').forEach((s, j) => s.classList.toggle('on', i === j));
+  pd.textContent = PONTOS[i].d;
 };
+esc.addEventListener('click', e => { const b = e.target.closest('button'); if (b) marca(+b.dataset.i); });
+marca(1);
+
+// Faíscas subindo da brasa: só enquanto o topo está visível e se o usuário aceita animação.
+(function () {
+  const cv = document.getElementById('brasas'), ctx = cv.getContext('2d');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let W, H, dpr, vis = true, ps = [];
+  const nova = () => ({ x: Math.random() * W, y: H + Math.random() * 40, r: .6 + Math.random() * 1.8, v: .35 + Math.random() * 1.1, o: Math.random() * 6.28, a: .5 + Math.random() * .5, vida: 0 });
+  function tam() { dpr = Math.min(2, devicePixelRatio || 1); W = cv.offsetWidth; H = cv.offsetHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  tam(); addEventListener('resize', tam);
+  ps = Array.from({ length: Math.round(W / 9) }, () => { const p = nova(); p.y = Math.random() * H; return p; });
+  new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) requestAnimationFrame(passo); }).observe(cv);
+  function passo(t) {
+    if (!vis) return;
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    for (const p of ps) {
+      p.y -= p.v; p.x += Math.sin(t / 900 + p.o) * .45; p.vida++;
+      const f = Math.max(0, Math.min(1, p.y / H)) * p.a;
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
+      g.addColorStop(0, `rgba(255,190,110,${f})`); g.addColorStop(.35, `rgba(240,104,44,${f * .6})`); g.addColorStop(1, 'rgba(240,104,44,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 5, 0, 6.283); ctx.fill();
+      if (p.y < -20) Object.assign(p, nova());
+    }
+    requestAnimationFrame(passo);
+  }
+})();
 </script>
-<script src="../comum/mvp.js"></script>
 </body>
 </html>

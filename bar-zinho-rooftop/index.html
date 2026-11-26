@@ -2,69 +2,260 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#1e1233">
 <title>Bar Zinho Rooftop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../comum/mvp.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comum/nt-core.css">
 <style>
-:root{--bg:#1b1430;--surface:#261d42;--text:#fbf4ff;--muted:#b8aad6;--accent:#ff8a3d;--accent-ink:#22110a;--line:#3a2e5e;--radius:16px;
-  --font-display:'Space Grotesk',sans-serif;--font-body:'Inter',system-ui,sans-serif}
-body{background:linear-gradient(180deg,#3b1f4f 0,#1b1430 340px) no-repeat,#1b1430}
-.tabs{background:#1b1430}
-input[type=date]{color-scheme:dark}
+:root{
+  --noite:#1e1233;--noite-2:#2a1b45;--lua:#fff3ea;--lilas:#bca9d6;--fio:#3d2c5e;--manga:#ffb03a;--pitaya:#ff4f7b;
+  --nt-bg:var(--noite);--nt-surface:var(--noite-2);--nt-text:var(--lua);--nt-muted:var(--lilas);--nt-line:var(--fio);
+  --nt-accent:var(--manga);--nt-ink:#2a1300;--nt-radius:18px;--nt-font:'Manrope',system-ui,sans-serif;
+  --nt-title-font:800 28px/1.05 'Bricolage Grotesque',sans-serif;
+  --disp:'Bricolage Grotesque',sans-serif;
+  /* céu: atualizado pelo script */
+  --c1:#2b62c9;--c2:#7fb6e6;--c3:#ffd9a6;--sol:#fff1c4;--sol-y:30%;--estrelas:0;--silhueta:#26163f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--noite);color:var(--lua);font:16px/1.6 var(--nt-font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+.g{padding-inline:20px;max-width:1120px;margin-inline:auto}
+.disp{font-family:var(--disp);font-weight:800;letter-spacing:-.03em}
+
+/* ---------- céu ---------- */
+.ceu{position:relative;min-height:min(100svh,900px);overflow:hidden;isolation:isolate;display:grid;grid-template-rows:1fr auto;
+  background:linear-gradient(180deg,var(--c1) 0%,var(--c2) 52%,var(--c3) 88%);transition:background 1.2s}
+.estrelas{position:absolute;inset:0 0 40% 0;z-index:-2;opacity:var(--estrelas);transition:opacity 1.2s;
+  background-image:radial-gradient(1.4px 1.4px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 28% 8%,#fff 50%,transparent 51%),radial-gradient(1.6px 1.6px at 44% 26%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 63% 12%,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 78% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 90% 6%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 6% 40%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 54% 44%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 85% 48%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 36% 50%,#fff 50%,transparent 51%)}
+.sol{position:absolute;left:76%;top:var(--sol-y);width:clamp(120px,26vw,240px);aspect-ratio:1;margin-left:calc(clamp(120px,26vw,240px)/-2);border-radius:50%;z-index:-2;
+  background:radial-gradient(circle,var(--sol) 0 58%,transparent 60%);box-shadow:0 0 120px 40px color-mix(in srgb,var(--sol) 55%,transparent);transition:top 1.2s,background 1.2s,box-shadow 1.2s}
+.cidade{position:absolute;left:0;right:0;bottom:0;z-index:-1;width:100%;height:auto;color:var(--silhueta);transition:color 1.2s}
+.topo{align-self:end;padding-top:90px;padding-bottom:12px}
+.lugar{font-weight:700;font-size:14px;opacity:.9}
+h1{font-size:clamp(70px,19vw,200px);line-height:.82;margin:12px 0 14px;text-shadow:0 2px 30px rgba(0,0,0,.12)}
+.relogio{font-size:clamp(18px,2.6vw,24px);font-weight:700;max-width:28ch;line-height:1.35;min-height:2.7em}
+.base{position:relative;padding-top:26px;padding-bottom:calc(100vw * 300 / 1440 + 28px)}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.b1{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;border-radius:99px;background:var(--manga);color:var(--nt-ink);font-weight:800;text-decoration:none;font-size:16px}
+.b2{display:inline-flex;align-items:center;min-height:56px;padding:0 22px;border-radius:99px;color:var(--lua);border:1px solid rgba(255,243,234,.35);font-weight:700;text-decoration:none}
+.simula{margin-top:22px;max-width:520px}
+.simula label{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--lua);opacity:.85;margin-bottom:8px}
+.simula input{width:100%;accent-color:var(--manga);height:28px}
+
+/* ---------- agenda ---------- */
+.sec{padding-top:84px}
+.sec-t{font:800 clamp(40px,7vw,72px)/.95 var(--disp);letter-spacing:-.03em}
+.sec-s{color:var(--lilas);margin-top:10px;max-width:44ch}
+.ingressos{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 20px 6px;margin:0 -20px;scrollbar-width:none}
+.ingressos::-webkit-scrollbar{display:none}
+.ingresso{flex:none;width:min(80vw,300px);scroll-snap-align:start;display:grid;grid-template-columns:76px 1fr;border-radius:18px;overflow:hidden;color:var(--nt-ink);background:var(--manga);position:relative;text-align:left;border:0;font:inherit;cursor:pointer}
+.ingresso:nth-child(2n){background:var(--pitaya);color:#2b0610}
+.ingresso:nth-child(3n){background:#b99cff;color:#1b0b3a}
+.ingresso .dia{display:grid;place-content:center;text-align:center;border-right:2px dashed rgba(0,0,0,.25);padding:14px 6px}
+.ingresso .dia b{display:block;font:800 30px/1 var(--disp)}
+.ingresso .dia span{font-weight:800;font-size:13px;text-transform:lowercase}
+.ingresso .cont{padding:16px 16px 18px}
+.ingresso .tt{display:block;font:800 22px/1.05 var(--disp);letter-spacing:-.01em}
+.ingresso .ds{display:block;font-size:14px;margin-top:6px;opacity:.85}
+.ingresso .r{display:inline-block;margin-top:12px;font-weight:800;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.ingresso::before,.ingresso::after{content:'';position:absolute;left:69px;width:14px;height:14px;border-radius:50%;background:var(--noite)}
+.ingresso::before{top:-7px}.ingresso::after{bottom:-7px}
+
+/* ---------- drinks ---------- */
+.copos{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:28px}
+.copo{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;isolation:isolate}
+.copo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s}
+.copo::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 40%,rgba(20,10,35,.9))}
+.copo .t{position:absolute;left:14px;right:14px;bottom:12px}
+.copo h3{font:800 clamp(18px,3.4vw,24px)/1.05 var(--disp)}
+.copo p{font-size:13px;color:#e6dbf3;margin-top:3px}
+.copo .v{display:inline-block;margin-top:8px;font-weight:800;background:rgba(255,243,234,.16);backdrop-filter:blur(6px);padding:3px 10px;border-radius:99px;font-size:14px}
+.copo:first-child{grid-column:span 2;aspect-ratio:16/11}
+@media (min-width:860px){.copos{grid-template-columns:repeat(4,1fr)}.copo:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}}
+.petiscos{margin-top:30px;columns:2 260px;column-gap:40px}
+.petiscos li{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--fio);break-inside:avoid}
+.petiscos li span:last-child{font-weight:800;color:var(--manga)}
+
+/* ---------- foto ---------- */
+.foto{margin-top:84px;position:relative;min-height:420px;display:grid;align-items:end;isolation:isolate;overflow:hidden}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.foto::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--noite),transparent 30%,transparent 50%,var(--noite))}
+.foto p{font:800 clamp(34px,6.5vw,68px)/.98 var(--disp);letter-spacing:-.03em;max-width:13ch;padding-bottom:30px}
+
+/* ---------- reserva ---------- */
+.reserva{display:grid;gap:30px;align-items:start}
+.reserva .caixa{background:var(--noite-2);border:1px solid var(--fio);border-radius:24px;padding:26px 20px;overflow:hidden}
+@media (min-width:900px){.reserva{grid-template-columns:.9fr 1.1fr}.reserva .lado{position:sticky;top:30px}}
+.info{margin-top:84px;padding:34px 0 110px;border-top:1px solid var(--fio);display:grid;gap:18px}
+.info dt{color:var(--lilas);font-size:14px}.info dd{font-size:18px;margin-bottom:12px}
+.rodape{color:var(--lilas);font-size:13px}
 </style>
 </head>
 <body>
-<div id="app"></div>
+
+<header class="ceu" id="ceu">
+  <div class="estrelas" aria-hidden="true"></div>
+  <div class="sol" aria-hidden="true"></div>
+  <svg class="cidade" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path fill="currentColor" d="M0 300V190h60v-40h50v55h40v-95h70v80h30v-30h60v60h45V120h22V90h16v30h22v95h60v-55h80v40h30v-70h20v-20h50v20h20v90h40v-30h28c0-40 30-70 70-70s70 30 70 70v-1c0-40 30-70 70-70s70 30 70 70v-1c0-40 30-70 70-70s70 30 70 70h20v-40h60v-80h50v70h40v-35h55v60h50v-100h60v130h55v-50h50v185z"/>
+    <path fill="currentColor" opacity=".55" d="M0 300v-50h1440v50z"/>
+    <g fill="none" stroke="currentColor" stroke-width="4"><path d="M0 262h1440"/><path d="M40 262v38M140 262v38M240 262v38M340 262v38M440 262v38M540 262v38M640 262v38M740 262v38M840 262v38M940 262v38M1040 262v38M1140 262v38M1240 262v38M1340 262v38"/></g>
+  </svg>
+  <div class="g topo">
+    <p class="lugar">Terraço do Mercado de São Brás, Belém</p>
+    <h1 class="disp">Bar Zinho</h1>
+    <p class="relogio" id="relogio" aria-live="polite"></p>
+  </div>
+  <div class="g base">
+    <div class="acoes">
+      <a class="b1" href="#reservar">Reservar mesa</a>
+      <a class="b2" href="#agenda">Ver a agenda</a>
+    </div>
+    <div class="simula">
+      <label for="hora"><span>Arraste e veja o céu daqui</span><output id="hora-v"></output></label>
+      <input type="range" id="hora" min="900" max="1440" step="5">
+    </div>
+  </div>
+</header>
+
+<main class="g">
+  <section class="sec" id="agenda" aria-labelledby="t-agenda">
+    <h2 class="sec-t" id="t-agenda">Esta semana</h2>
+    <p class="sec-s">Toque no evento para reservar sua mesa naquele dia.</p>
+    <div class="ingressos" id="ingressos"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="t-copos">
+    <h2 class="sec-t" id="t-copos">Nos copos</h2>
+    <p class="sec-s">Drinks com fruta e cachaça do Pará, feitos no balcão do terraço.</p>
+    <div class="copos" id="copos"></div>
+    <ul class="petiscos">
+      <li><span>Bolinho de piracuí (8 un.)</span><span>R$ 34</span></li>
+      <li><span>Camarão empanado com maionese de tucupi</span><span>R$ 48</span></li>
+      <li><span>Fritas com queijo do Marajó</span><span>R$ 36</span></li>
+      <li><span>Chope pilsen 400 ml</span><span>R$ 14</span></li>
+    </ul>
+  </section>
+</main>
+
+<section class="foto">
+  <img src="img/bartender.jpg" alt="Bartender preparando drinks num balcão ao ar livre ao entardecer" loading="lazy">
+  <div class="g"><p>Quem chega cedo pega a varanda.</p></div>
+</section>
+
+<main class="g">
+  <section class="sec reserva" id="reservar" aria-labelledby="t-res">
+    <div class="lado">
+      <h2 class="sec-t" id="t-res">Guarde sua mesa</h2>
+      <p class="sec-s">Aniversário? Escolha "Espaço para aniversário" e a gente prepara o canto do grupo, para até 25 pessoas.</p>
+    </div>
+    <div class="caixa" id="reserva"></div>
+  </section>
+
+  <section class="info" aria-label="Endereço">
+    <dl>
+      <dt>Onde fica</dt><dd>Terraço do 2º mezanino do Mercado de São Brás · Praça Lauro Sodré, Belém</dd>
+      <dt>Melhor horário</dt><dd id="melhor"></dd>
+    </dl>
+    <p class="rodape">Site feito pela NTECH · fotos ilustrativas (Unsplash)</p>
+  </section>
+</main>
+
+<script src="../comum/nt-core.js"></script>
 <script>
-window.MVP = {
-  id: 'zinho',
-  nome: 'Bar Zinho Rooftop',
-  local: 'Mercado de São Brás · terraço',
-  slogan: 'Pôr do sol, drinks regionais e música ao vivo no alto do mercado.',
-  whatsapp: '5591982309268', // trocar pelo WhatsApp do bar
-  abre: 16, fecha: 24,
-  abas: [['agenda', 'Agenda'], ['reserva', 'Reservar'], ['cardapio', 'Drinks e petiscos'], ['info', 'Como chegar']],
-  agenda: [
-    { dia: 'Qui', hora: '17h', titulo: 'Happy hour 2x1', desc: 'Caipirinhas regionais em dobro até as 20h.' },
-    { dia: 'Sex', hora: '19h', titulo: 'Voz e violão', desc: 'MPB e brega paraense ao vivo no terraço.' },
-    { dia: 'Sáb', hora: '17h', titulo: 'Pôr do sol + DJ', desc: 'Set de fim de tarde, chegue cedo para pegar a varanda.' },
-    { dia: 'Dom', hora: '16h', titulo: 'Samba de domingo', desc: 'Roda de samba e porção de bolinho de piracuí.' }
-  ],
-  reserva: {
-    titulo: 'Garanta sua mesa',
-    texto: 'Varanda é a mais disputada no pôr do sol. Para aniversário, reservamos espaço para o grupo.',
-    horarios: ['16:00', '17:00', '18:00', '19:00', '20:00', '21:00'],
-    max: 25,
-    areas: ['Varanda (vista do pôr do sol)', 'Mesa alta no balcão', 'Área coberta', 'Espaço para aniversário'],
-    ocasioes: ['Aniversário', 'Happy hour da empresa', 'Encontro', 'Despedida']
-  },
-  categorias: [
-    { nome: 'Drinks da casa', itens: [
-      { e: '🍹', n: 'Caipirinha de jambu', d: 'Cachaça, limão e jambu que treme a boca', p: 26 },
-      { e: '🍸', n: 'Gin tônica de cupuaçu', p: 32 },
-      { e: '🥃', n: 'Bacuri sour', d: 'Cachaça envelhecida, bacuri e limão', p: 30 },
-      { e: '🍹', n: 'Taperebá spritz', p: 29 }
-    ]},
-    { nome: 'Cervejas', itens: [
-      { e: '🍺', n: 'Chope pilsen 400 ml', p: 14 },
-      { e: '🍺', n: 'Cerveja artesanal paraense', d: 'Pergunte os rótulos do dia', p: 24 }
-    ]},
-    { nome: 'Petiscos', itens: [
-      { e: '🧆', n: 'Bolinho de piracuí (8 un.)', p: 34 },
-      { e: '🍤', n: 'Camarão empanado', d: 'Com maionese de tucupi', p: 48 },
-      { e: '🍟', n: 'Fritas com queijo do Marajó', p: 36 }
-    ]}
-  ],
-  info: {
-    endereco: 'Mercado de São Brás, terraço do 2º mezanino · Praça Lauro Sodré, São Brás, Belém',
-    horario: 'Fim de tarde e noite · confirme os dias no WhatsApp',
-    extras: [['🌇', 'Melhor horário', 'Pôr do sol entre 17h30 e 18h30']]
-  }
-};
+NT.init({ id: 'zinho', nome: 'Bar Zinho Rooftop', whatsapp: '5591982309268' });
+const res = NT.reserva(document.getElementById('reserva'), {
+  horarios: ['16:00', '17:00', '17:30', '18:00', '19:00', '20:00', '21:00'], horaPadrao: 2, max: 25,
+  areas: ['Varanda do pôr do sol', 'Mesa alta no balcão', 'Área coberta', 'Espaço para aniversário'],
+  ocasioes: ['Aniversário', 'Happy hour da firma', 'Encontro', 'Despedida'],
+  obs: 'Bolo, decoração, alguém chega mais tarde…'
+});
+
+// ---------- agenda ----------
+const AGENDA = [
+  { dow: 4, h: '17h', t: 'Happy hour 2×1', d: 'Caipirinhas regionais em dobro até as 20h.' },
+  { dow: 5, h: '19h', t: 'Voz e violão', d: 'MPB e brega paraense no terraço.' },
+  { dow: 6, h: '17h', t: 'Pôr do sol + DJ', d: 'Set de fim de tarde para ver o céu mudar.' },
+  { dow: 0, h: '16h', t: 'Samba de domingo', d: 'Roda de samba e bolinho de piracuí.' }
+];
+const DIAS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+document.getElementById('ingressos').innerHTML = AGENDA.map((a, i) => `
+  <button class="ingresso" data-i="${i}"><span class="dia"><span>${DIAS[a.dow]}</span><b>${a.h}</b></span>
+    <span class="cont"><span class="tt">${a.t}</span><span class="ds">${a.d}</span><span class="r">Reservar para esse dia</span></span></button>`).join('');
+document.getElementById('ingressos').addEventListener('click', e => {
+  const b = e.target.closest('.ingresso'); if (!b) return;
+  const a = AGENDA[b.dataset.i], idx = (a.dow - new Date().getDay() + 7) % 7;
+  document.querySelectorAll('#reserva [data-grupo="dia"] .nt-chip')[idx].click();
+  res.set('obs', 'Quero mesa para: ' + a.t);
+  document.getElementById('reservar').scrollIntoView({ behavior: 'smooth' });
+});
+
+// ---------- drinks ----------
+const COPOS = [
+  { n: 'Caipirinha de jambu', d: 'Cachaça, limão e jambu que treme a boca', p: 26, img: 'drink-caipirinha' },
+  { n: 'Bacuri sour', d: 'Cachaça envelhecida e bacuri', p: 30, img: 'drink-laranja' },
+  { n: 'Gin de cupuaçu', d: 'Tônica e cupuaçu', p: 32, img: 'drink-gin' },
+  { n: 'Taperebá tropical', d: 'Camadas de fruta e curaçau', p: 29, img: 'drink-tropical' },
+  { n: 'Mojito de priprioca', d: 'Hortelã e xarope da casa', p: 28, img: 'drink-menta' }
+];
+document.getElementById('copos').innerHTML = COPOS.map(c => `
+  <article class="copo"><img src="img/${c.img}.jpg" alt="" loading="lazy">
+    <div class="t"><h3>${c.n}</h3><p>${c.d}</p><span class="v">${NT.brl(c.p).replace(',00', '')}</span></div></article>`).join('');
+
+// ---------- céu ao vivo de Belém ----------
+const LAT = -1.4558, LNG = -48.4902;
+function porDoSol(d) { // minutos desde 00:00 em Belém (UTC-3), fórmula da NOAA
+  const N = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5), g = 2 * Math.PI / 365 * (N - 1), r = Math.PI / 180;
+  const eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+  const dec = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  const ha = Math.acos(Math.cos(90.833 * r) / (Math.cos(LAT * r) * Math.cos(dec)) - Math.tan(LAT * r) * Math.tan(dec)) / r;
+  return 720 - 4 * (LNG - ha) - eq - 180;
+}
+const agoraBelem = () => { const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Belem', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date()).split(':'); return +p[0] * 60 + +p[1]; };
+const hm = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+const SOL = porDoSol(new Date());
+
+// paleta do céu em minutos relativos ao pôr do sol
+const K = [
+  { t: -300, c: ['#2b62c9', '#6fb0ea', '#d8ecff'], s: '#fff8e0', y: 8, e: 0, h: '#2a1a46' },
+  { t: -90, c: ['#3a6fd0', '#94bfe6', '#ffe0a8'], s: '#fff1c4', y: 26, e: 0, h: '#2a1a46' },
+  { t: -25, c: ['#5a5fb8', '#f6a46b', '#ffcf7a'], s: '#ffe39a', y: 40, e: 0, h: '#2a1440' },
+  { t: 0, c: ['#4a3a8f', '#ff7a6b', '#ffb14a'], s: '#ffb45a', y: 58, e: .1, h: '#25103a' },
+  { t: 25, c: ['#2d2163', '#9b4a8c', '#ff7d6b'], s: '#ff8a5a', y: 82, e: .45, h: '#1d0d30' },
+  { t: 70, c: ['#140c2b', '#2a1850', '#5b2f6e'], s: '#ff7050', y: 100, e: 1, h: '#120822' }
+];
+const mix = (a, b, f) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - f) + parseInt(b.substr(i, 2), 16) * f).toString(16).padStart(2, '0')).join('');
+function pintar(min) {
+  const rel = min - SOL; let i = 0;
+  while (i < K.length - 2 && rel > K[i + 1].t) i++;
+  const a = K[i], b = K[i + 1], f = Math.max(0, Math.min(1, (rel - a.t) / (b.t - a.t)));
+  const st = document.documentElement.style;
+  ['--c1', '--c2', '--c3'].forEach((v, j) => st.setProperty(v, mix(a.c[j], b.c[j], f)));
+  st.setProperty('--sol', mix(a.s, b.s, f));
+  st.setProperty('--silhueta', mix(a.h, b.h, f));
+  st.setProperty('--sol-y', (a.y + (b.y - a.y) * f) + '%');
+  st.setProperty('--estrelas', a.e + (b.e - a.e) * f);
+  document.querySelector('meta[name=theme-color]').content = mix(a.c[0], b.c[0], f);
+  const falta = Math.round(SOL - min), rel2 = -falta;
+  document.getElementById('relogio').textContent =
+    falta > 60 ? `O sol se põe hoje às ${hm(SOL)}. Faltam ${Math.floor(falta / 60)}h${String(falta % 60).padStart(2, '0')}.` :
+    falta > 2 ? `O sol se põe às ${hm(SOL)}, daqui a ${falta} minutos. Corre pra varanda.` :
+    rel2 <= 20 ? 'O sol está se pondo agora, bem na frente do terraço.' :
+    `O sol se pôs às ${hm(SOL)}. A noite segue aqui em cima até meia-noite.`;
+  document.getElementById('hora-v').textContent = hm(min);
+}
+const faixa = document.getElementById('hora');
+const forcada = /^(\d{1,2}):(\d{2})$/.exec(new URLSearchParams(location.search).get('hora') || ''); // ex.: ?hora=18:10
+const agora = forcada ? +forcada[1] * 60 + +forcada[2] : agoraBelem();
+faixa.value = Math.min(1440, Math.max(900, agora));
+faixa.addEventListener('input', () => pintar(+faixa.value));
+pintar(agora < 900 ? agora : +faixa.value);
+document.getElementById('melhor').textContent = `Chegue até ${hm(SOL - 40)} para ver o pôr do sol de hoje (${hm(SOL)}).`;
 </script>
-<script src="../comum/mvp.js"></script>
 </body>
 </html>
