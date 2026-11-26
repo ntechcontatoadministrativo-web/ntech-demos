@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#13301f">
+<title>Cantina do Mercado · Massas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.jpg">
+<link rel="stylesheet" href="../comum/nt-core.css">
+<style>
+:root{
+  --garrafa:#13301f;--garrafa-2:#1b3d29;--folha:#2f7d32;--tomate:#d8362b;--massa:#f4b942;--farinha:#fbf4e6;--salvia:#a9bfae;--fio:#2c4f39;
+  --nt-bg:var(--garrafa);--nt-surface:var(--garrafa-2);--nt-text:var(--farinha);--nt-muted:var(--salvia);--nt-line:var(--fio);
+  --nt-accent:var(--massa);--nt-ink:#2b1a00;--nt-radius:14px;--nt-font:'Karla',system-ui,sans-serif;
+  --nt-title-font:400 28px/1.1 'Young Serif',serif;
+  --serif:'Young Serif',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--garrafa);color:var(--farinha);font:16px/1.6 var(--nt-font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+.g{padding-inline:20px;max-width:1120px;margin-inline:auto}
+.fita{height:8px;background:linear-gradient(90deg,var(--folha) 0 33.3%,#fff 0 66.6%,var(--tomate) 0)}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:99px;background:var(--massa);color:var(--nt-ink);font:800 16px/1 var(--nt-font);text-decoration:none;border:0;cursor:pointer}
+.bt.sec{background:transparent;color:var(--farinha);box-shadow:inset 0 0 0 2px rgba(251,244,230,.35)}
+
+/* ---------- topo ---------- */
+.topo{position:relative;overflow:hidden;isolation:isolate}
+.topo .foto{position:absolute;right:0;top:0;bottom:0;width:100%;z-index:-2}
+.topo .foto img{width:100%;height:100%;object-fit:cover;object-position:40% 40%}
+.topo::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(19,48,31,.25) 0%,rgba(19,48,31,.55) 40%,var(--garrafa) 78%)}
+.topo .g{padding-top:min(34svh,300px);padding-bottom:52px}
+.selo{width:clamp(96px,22vw,150px);border-radius:50%;box-shadow:0 18px 40px -12px rgba(0,0,0,.6);animation:selo 1s cubic-bezier(.2,1.3,.4,1) .1s both}
+@keyframes selo{from{transform:rotate(-120deg) scale(.4);opacity:0}}
+h1{font:400 clamp(46px,10vw,104px)/.95 var(--serif);letter-spacing:-.01em;margin:18px 0 14px;max-width:11ch}
+.lede{font-size:clamp(17px,2.2vw,20px);max-width:36ch;color:#efe6d2}
+.hoje{display:flex;gap:14px;align-items:center;margin-top:24px;max-width:460px;background:rgba(19,48,31,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--fio);border-radius:18px;padding:14px 16px}
+.hoje .nota{flex:none;width:46px;height:46px;border-radius:50%;background:var(--tomate);display:grid;place-items:center;font-size:22px}
+.hoje small{display:block;color:var(--salvia);font-weight:700;font-size:13px}
+.hoje b{font-size:17px}
+.topo .acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+@media (min-width:900px){
+  .topo .foto{width:58%}
+  .topo::after{background:linear-gradient(90deg,var(--garrafa) 40%,rgba(19,48,31,.2) 75%,rgba(19,48,31,0)),linear-gradient(0deg,var(--garrafa),transparent 30%)}
+  .topo .g{padding-top:70px;padding-bottom:90px}
+}
+
+/* ---------- monte sua massa ---------- */
+.monte{background:var(--farinha);color:#2a2116;padding:64px 0 70px;margin-top:20px}
+.monte .sec-t{color:#1d3b28}
+.sec-t{font:400 clamp(36px,6.5vw,60px)/1 var(--serif);letter-spacing:-.01em}
+.sec-s{color:var(--salvia);margin-top:10px;max-width:46ch}
+.monte .sec-s{color:#6b5f4e}
+.oficina{display:grid;gap:28px;margin-top:30px;align-items:start}
+@media (min-width:900px){.oficina{grid-template-columns:1fr 1fr}.mesa{position:sticky;top:20px}}
+.mesa{position:relative;aspect-ratio:1;border-radius:24px;overflow:hidden;
+  background:
+   linear-gradient(90deg,rgba(216,54,43,.55) 50%,transparent 0) 0 0/44px 44px,
+   linear-gradient(rgba(216,54,43,.55) 50%,transparent 0) 0 0/44px 44px,#fff8f0}
+.mesa svg{width:100%;height:100%;display:block}
+#prato.pop{animation:pop .45s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{0%{transform:scale(.94)}100%{transform:scale(1)}}
+#prato{transform-origin:200px 200px}
+.extra-in{animation:cai .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes cai{from{transform:translateY(-30px);opacity:0}}
+.grupo{margin-bottom:20px}
+.grupo .lbl{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:10px;color:#3c3326}
+.grupo .lbl small{font-weight:600;color:#8a7d68}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+.op{font:700 15px/1.1 var(--nt-font);color:#2a2116;background:#fff;border:2px solid #eadfca;border-radius:99px;padding:10px 15px;cursor:pointer}
+.op small{font-weight:600;color:#8a7d68;margin-left:4px}
+.op[aria-pressed=true]{background:#1d3b28;border-color:#1d3b28;color:#fff}
+.op[aria-pressed=true] small{color:#bcd2c2}
+.conta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border:2px solid #eadfca;border-radius:20px;padding:16px 18px;margin-top:6px}
+.conta .nm{flex:1 1 200px;font:400 21px/1.2 var(--serif);color:#1d3b28}
+.conta .vl{font:400 30px/1 var(--serif);color:var(--tomate)}
+.conta .bt{flex:1 1 100%}
+
+/* ---------- da casa ---------- */
+.casa{padding-top:76px}
+.pratos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px;margin-top:28px}
+.pr{background:var(--garrafa-2);border:1px solid var(--fio);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.pr img{aspect-ratio:5/4;object-fit:cover;width:100%}
+.pr .c{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pr h3{font:400 21px/1.2 var(--serif)}
+.pr p{font-size:14px;color:var(--salvia)}
+.pr .r{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}
+.pr .v{font-weight:800;font-size:18px}
+.mais{width:44px;height:44px;border-radius:50%;border:0;background:var(--massa);color:var(--nt-ink);font-size:22px;cursor:pointer}
+.copo{margin-top:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 30px}
+.copo li{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--fio)}
+.copo li span{flex:1}
+.copo li b{color:var(--massa)}
+.copo .mais{width:36px;height:36px;font-size:19px}
+
+/* ---------- agenda ---------- */
+.agenda{margin-top:84px;position:relative;isolation:isolate;overflow:hidden;padding:64px 0}
+.agenda>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.agenda::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--garrafa),rgba(19,48,31,.82) 25%,rgba(19,48,31,.9) 75%,var(--garrafa))}
+.semana{display:grid;gap:8px;margin-top:28px}
+.noite{display:grid;grid-template-columns:70px 1fr auto;gap:14px;align-items:center;background:rgba(27,61,41,.85);backdrop-filter:blur(6px);border:1px solid var(--fio);border-radius:16px;padding:14px 16px;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
+.noite .d{font:400 22px/1 var(--serif);text-transform:capitalize}
+.noite .d small{display:block;font:700 12px var(--nt-font);color:var(--salvia);margin-top:4px}
+.noite b{font-size:17px}
+.noite span.t{font-size:14px;color:var(--salvia)}
+.noite .r{font-weight:800;color:var(--massa);font-size:14px;white-space:nowrap}
+.noite.hoje-n{border-color:var(--massa);box-shadow:0 0 0 1px var(--massa)}
+.noite.fechado{opacity:.5;cursor:default}
+.jogo{margin-top:16px;display:flex;gap:12px;align-items:center;font-weight:700;color:#efe6d2}
+.jogo i{flex:none;width:36px;height:36px;border-radius:10px;background:var(--folha);display:grid;place-items:center;font-style:normal}
+@media (min-width:860px){.semana{grid-template-columns:1fr 1fr}}
+
+/* ---------- reserva / info ---------- */
+.reserva{display:grid;gap:30px;padding-top:80px;align-items:start}
+.reserva .caixa{background:var(--garrafa-2);border:1px solid var(--fio);border-radius:24px;padding:24px 20px;overflow:hidden}
+@media (min-width:900px){.reserva{grid-template-columns:.9fr 1.1fr}}
+.info{margin-top:80px;padding:34px 0 120px;border-top:1px solid var(--fio);display:grid;gap:22px}
+.info dt{color:var(--salvia);font-size:14px}.info dd{font-size:18px;margin-bottom:12px}
+.info a{color:var(--massa);font-weight:700}
+.rodape{color:var(--salvia);font-size:13px}
+</style>
+</head>
+<body>
+<script src="../comum/nt-intro.js" data-nome="Cantina do Mercado"></script>
+<div class="fita" aria-hidden="true"></div>
+
+<header class="topo">
+  <div class="foto"><img src="img/hero.jpg" alt="Garfo enrolando massa fresca num prato escuro" fetchpriority="high"></div>
+  <div class="g">
+    <img class="selo" src="img/logo.png" alt="Cantina do Mercado · Massas" width="150" height="150">
+    <h1>Cantina do Mercado</h1>
+    <p class="lede">Massa do jeito que você quiser e música ao vivo, de terça a domingo, dentro do Mercado de São Brás.</p>
+    <div class="hoje" id="hoje"><span class="nota" aria-hidden="true">♪</span><div><small id="hoje-r"></small><b id="hoje-t"></b></div></div>
+    <div class="acoes">
+      <a class="bt" href="#monte">Monte sua massa</a>
+      <a class="bt sec" href="#reservar">Reservar mesa</a>
+    </div>
+  </div>
+</header>
+
+<section class="monte" id="monte" aria-labelledby="t-monte">
+  <div class="g">
+    <h2 class="sec-t" id="t-monte">Monte sua massa</h2>
+    <p class="sec-s">Escolha a massa, o molho e o que vai por cima. O prato aparece aqui do lado.</p>
+    <div class="oficina">
+      <div class="mesa" aria-hidden="true">
+        <svg viewBox="0 0 400 400"><defs>
+          <radialGradient id="g-prato" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ece6db"/></radialGradient>
+          <filter id="sombra" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#5a2a10" flood-opacity=".35"/></filter>
+        </defs>
+        <g id="prato"></g></svg>
+      </div>
+      <div>
+        <div class="grupo"><div class="lbl">1. Massa</div><div class="ops" id="op-massa"></div></div>
+        <div class="grupo"><div class="lbl">2. Molho</div><div class="ops" id="op-molho"></div></div>
+        <div class="grupo"><div class="lbl">3. Por cima <small>quantos quiser</small></div><div class="ops" id="op-extra"></div></div>
+        <div class="conta"><span class="nm" id="nome-prato"></span><span class="vl" id="valor"></span><button class="bt" id="pedir">Pedir esse prato</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="g">
+  <section class="casa" aria-labelledby="t-casa">
+    <h2 class="sec-t" id="t-casa">Os da casa</h2>
+    <p class="sec-s">Para quem não quer pensar: os pratos que mais saem.</p>
+    <div class="pratos" id="pratos"></div>
+    <ul class="copo" id="copo"></ul>
+  </section>
+</main>
+
+<section class="agenda" id="agenda" aria-labelledby="t-agenda">
+  <img src="img/musica.jpg" alt="" loading="lazy">
+  <div class="g">
+    <h2 class="sec-t" id="t-agenda">Música ao vivo</h2>
+    <p class="sec-s" style="color:#d6e2d9">De terça a domingo, a partir das 20h. Toque na noite para reservar sua mesa.</p>
+    <div class="semana" id="semana"></div>
+    <p class="jogo"><i aria-hidden="true">⚽</i>Dia de jogo do Brasil tem telão e pagode depois. Reserve cedo.</p>
+  </div>
+</section>
+
+<main class="g">
+  <section class="reserva" id="reservar" aria-labelledby="t-res">
+    <div>
+      <h2 class="sec-t" id="t-res">Reserve sua mesa</h2>
+      <p class="sec-s">Perto do palco lota primeiro. Aniversário ou grupo grande? Avise na ocasião que a gente junta as mesas.</p>
+    </div>
+    <div class="caixa" id="reserva"></div>
+  </section>
+
+  <section class="info" aria-label="Endereço">
+    <dl>
+      <dt>Onde fica</dt><dd>Mercado de São Brás · Praça Lauro Sodré, Belém</dd>
+      <dt>Quando</dt><dd>Terça a domingo · música a partir das 20h</dd>
+      <dt>Instagram</dt><dd><a href="https://instagram.com/cantinadomercado_belem" target="_blank" rel="noopener">@cantinadomercado_belem</a></dd>
+    </dl>
+    <p class="rodape">Site feito pela NTECH · fotos dos pratos ilustrativas (Unsplash)</p>
+  </section>
+</main>
+
+<script src="../comum/nt-core.js"></script>
+<script>
+NT.init({ id: 'cantina', nome: 'Cantina do Mercado', whatsapp: '5591982309268',
+  pedido: { rotuloTipo: 'Onde você está', tipos: ['Na mesa (diga o número)', 'Retirar no balcão'], obs: 'Mesa 12, sem cebola…' } });
+const $ = s => document.querySelector(s);
+
+// ---------- monte sua massa ----------
+const MASSAS = [
+  { id: 'espaguete', n: 'Espaguete', p: 34 }, { id: 'talharim', n: 'Talharim', p: 36 },
+  { id: 'penne', n: 'Penne', p: 34 }, { id: 'ravioli', n: 'Ravióli de queijo', p: 44 }, { id: 'nhoque', n: 'Nhoque', p: 40 }];
+const MOLHOS = [
+  { id: 'sugo', n: 'Sugo', p: 0, cor: '#c8321f', art: 'ao sugo' }, { id: 'bolonhesa', n: 'Bolonhesa', p: 8, cor: '#8e3a1c', art: 'à bolonhesa' },
+  { id: 'queijos', n: 'Quatro queijos', p: 10, cor: '#f3e3b0', art: 'aos quatro queijos' }, { id: 'pesto', n: 'Pesto', p: 8, cor: '#4f8a2b', art: 'ao pesto' },
+  { id: 'rose', n: 'Rosé', p: 6, cor: '#e58a6c', art: 'ao molho rosé' }, { id: 'alho', n: 'Alho e óleo', p: 0, cor: null, art: 'no alho e óleo' }];
+const EXTRAS = [
+  { id: 'parmesao', n: 'Parmesão', p: 5 }, { id: 'manjericao', n: 'Manjericão', p: 0 }, { id: 'tomate', n: 'Tomate-cereja', p: 5 },
+  { id: 'cogumelo', n: 'Cogumelos', p: 9 }, { id: 'bacon', n: 'Bacon', p: 8 }, { id: 'frango', n: 'Frango', p: 10 }, { id: 'camarao', n: 'Camarão', p: 18 }];
+const esc = { massa: 'talharim', molho: 'pesto', extras: new Set(['camarao', 'parmesao']) };
+
+const chip = (x, g, on) => `<button class="op" data-g="${g}" data-v="${x.id}" aria-pressed="${on}">${x.n}${x.p ? `<small>+R$ ${x.p}</small>` : ''}</button>`;
+function opcoes() {
+  $('#op-massa').innerHTML = MASSAS.map(x => chip(Object.assign({}, x, { p: 0 }), 'massa', x.id === esc.massa)).join('');
+  $('#op-molho').innerHTML = MOLHOS.map(x => chip(x, 'molho', x.id === esc.molho)).join('');
+  $('#op-extra').innerHTML = EXTRAS.map(x => chip(x, 'extra', esc.extras.has(x.id))).join('');
+}
+document.querySelector('.oficina').addEventListener('click', e => {
+  const b = e.target.closest('.op'); if (!b) return;
+  const g = b.dataset.g, v = b.dataset.v;
+  let novo = null;
+  if (g === 'extra') { if (esc.extras.has(v)) esc.extras.delete(v); else { esc.extras.add(v); novo = v; } }
+  else esc[g] = v;
+  opcoes(); desenhar(g !== 'extra', novo); conta();
+});
+
+const achar = (l, id) => l.find(x => x.id === id);
+const lista = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1];
+function nomePrato() {
+  const ex = EXTRAS.filter(x => esc.extras.has(x.id)).map(x => x.n.toLowerCase());
+  return `${achar(MASSAS, esc.massa).n} ${achar(MOLHOS, esc.molho).art}${ex.length ? ' com ' + lista(ex) : ''}`;
+}
+const preco = () => achar(MASSAS, esc.massa).p + achar(MOLHOS, esc.molho).p + EXTRAS.filter(x => esc.extras.has(x.id)).reduce((s, x) => s + x.p, 0);
+function conta() { $('#nome-prato').textContent = nomePrato(); $('#valor').textContent = NT.brl(preco()).replace(',00', ''); }
+$('#pedir').addEventListener('click', () => NT.add('m-' + nomePrato(), nomePrato(), preco()));
+
+// desenho do prato: tudo gerado com semente para o prato não "pular" a cada clique
+function rng(s) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const C = 200, MASSA = '#f3c766', BORDA = '#d79b36';
+function ponto(r, R) { const a = r() * 6.283, d = Math.sqrt(r()) * R; return [C + Math.cos(a) * d, C + Math.sin(a) * d]; }
+
+function desenharMassa(r) {
+  let s = '';
+  if (esc.massa === 'espaguete' || esc.massa === 'talharim') {
+    const larg = esc.massa === 'espaguete' ? 4.5 : 11, n = esc.massa === 'espaguete' ? 46 : 22;
+    for (let i = 0; i < n; i++) {
+      const rx = 22 + r() * 82, ry = rx * (.55 + r() * .4), rot = r() * 180, a0 = r() * 360, a1 = a0 + 140 + r() * 180;
+      const p = q => [C + rx * Math.cos(q * Math.PI / 180), C + ry * Math.sin(q * Math.PI / 180)];
+      const [x0, y0] = p(a0), [x1, y1] = p(a1);
+      s += `<path d="M${x0} ${y0} A${rx} ${ry} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1} ${y1}" transform="rotate(${rot} ${C} ${C})" stroke="${i % 3 ? MASSA : BORDA}" stroke-width="${larg}" fill="none" stroke-linecap="round"/>`;
+    }
+  } else if (esc.massa === 'penne') {
+    for (let i = 0; i < 34; i++) { const [x, y] = ponto(r, 92); s += `<g transform="translate(${x} ${y}) rotate(${r() * 180})"><path d="M-20 -7 L16 -7 L22 7 L-14 7 Z" fill="${MASSA}" stroke="${BORDA}" stroke-width="2"/><path d="M-12 -4 L12 4 M-4 -6 L16 2" stroke="${BORDA}" stroke-width="1.2" opacity=".6"/></g>`; }
+  } else if (esc.massa === 'ravioli') {
+    const pos = [[-48, -48], [6, -56], [56, -30], [-62, 8], [-6, 0], [52, 26], [-36, 54], [18, 60]];
+    pos.forEach(([dx, dy]) => { s += `<g transform="translate(${C + dx} ${C + dy}) rotate(${r() * 40 - 20})"><rect x="-24" y="-24" width="48" height="48" rx="6" fill="${MASSA}" stroke="${BORDA}" stroke-width="3" stroke-dasharray="3 3"/><rect x="-13" y="-13" width="26" height="26" rx="10" fill="#f8d98a"/></g>`; });
+  } else {
+    for (let i = 0; i < 38; i++) { const [x, y] = ponto(r, 90); s += `<g transform="translate(${x} ${y}) rotate(${r() * 180})"><ellipse rx="13" ry="9.5" fill="${MASSA}" stroke="${BORDA}" stroke-width="2"/><path d="M-6 -7v14M0 -8v16M6 -7v14" stroke="${BORDA}" stroke-width="1.3" opacity=".55"/></g>`; }
+  }
+  return s;
+}
+function desenharMolho(r) {
+  const m = achar(MOLHOS, esc.molho);
+  if (!m.cor) { let s = ''; for (let i = 0; i < 26; i++) { const [x, y] = ponto(r, 85); s += `<circle cx="${x}" cy="${y}" r="${1.5 + r() * 2.5}" fill="#fff3c4" opacity=".9"/>`; } for (let i = 0; i < 10; i++) { const [x, y] = ponto(r, 80); s += `<ellipse cx="${x}" cy="${y}" rx="4" ry="2.6" fill="#f4ecd6" stroke="#d8c79a"/>`; } return s; }
+  // contorno orgânico: pontos em volta do centro ligados por curvas pelos pontos médios
+  const pts = Array.from({ length: 11 }, (_, i) => { const a = i / 11 * 6.283, rr = 42 + r() * 16; return [C + Math.cos(a) * rr, C + Math.sin(a) * rr]; });
+  const meio = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  let d = 'M' + meio(pts[10], pts[0]).join(' ');
+  pts.forEach((p, i) => { d += ` Q${p.join(' ')} ${meio(p, pts[(i + 1) % 11]).join(' ')}`; });
+  let s = `<path d="${d}Z" fill="${m.cor}" opacity=".88" stroke="${m.cor}" stroke-width="12" stroke-linejoin="round"/>`;
+  if (m.id === 'bolonhesa') for (let i = 0; i < 40; i++) { const [x, y] = ponto(r, 60); s += `<circle cx="${x}" cy="${y}" r="${2 + r() * 3}" fill="#5e2410"/>`; }
+  if (m.id === 'pesto') for (let i = 0; i < 16; i++) { const [x, y] = ponto(r, 55); s += `<circle cx="${x}" cy="${y}" r="2" fill="#f2e7b8"/>`; }
+  s += `<ellipse cx="${C - 18}" cy="${C - 22}" rx="22" ry="9" fill="#fff" opacity=".22" transform="rotate(-25 ${C - 18} ${C - 22})"/>`;
+  return s;
+}
+const FORMA = {
+  parmesao: (x, y, r) => `<path d="M${x} ${y}l${6 + r() * 4} ${-3}l${2} ${7}l${-7} ${2}z" fill="#fff4cf" stroke="#e7d39a"/>`,
+  manjericao: (x, y, r) => `<ellipse cx="${x}" cy="${y}" rx="11" ry="6" fill="#3f8f2e" transform="rotate(${r() * 180} ${x} ${y})"/><path d="M${x - 9} ${y}h18" stroke="#2c6b20" stroke-width="1" transform="rotate(${r() * 180} ${x} ${y})"/>`,
+  tomate: x => '', cogumelo: x => '', bacon: x => '', frango: x => '', camarao: x => ''
+};
+FORMA.tomate = (x, y) => `<circle cx="${x}" cy="${y}" r="9" fill="#e23b2c"/><circle cx="${x - 3}" cy="${y - 3}" r="2.5" fill="#fff" opacity=".6"/>`;
+FORMA.cogumelo = (x, y, r) => `<g transform="rotate(${r() * 360} ${x} ${y})"><path d="M${x - 10} ${y}a10 9 0 0 1 20 0z" fill="#b08661"/><rect x="${x - 3}" y="${y}" width="6" height="8" rx="2" fill="#e8d5bd"/></g>`;
+FORMA.bacon = (x, y, r) => `<rect x="${x - 9}" y="${y - 4}" width="18" height="8" rx="2" fill="#a3322a" stroke="#f0c2a8" stroke-width="2" transform="rotate(${r() * 180} ${x} ${y})"/>`;
+FORMA.frango = (x, y, r) => `<rect x="${x - 8}" y="${y - 6}" width="16" height="12" rx="5" fill="#e9c995" stroke="#c99a5c" stroke-width="1.5" transform="rotate(${r() * 90} ${x} ${y})"/>`;
+FORMA.camarao = (x, y, r) => `<path d="M${x - 9} ${y}a10 10 0 1 1 9 10" fill="none" stroke="#f07c4a" stroke-width="7" stroke-linecap="round" transform="rotate(${r() * 360} ${x} ${y})"/>`;
+const QTD = { parmesao: 14, manjericao: 6, tomate: 6, cogumelo: 8, bacon: 10, frango: 8, camarao: 6 };
+
+function desenhar(pop, novo) {
+  const r = rng(esc.massa + esc.molho);
+  let s = `<circle cx="200" cy="200" r="170" fill="url(#g-prato)" filter="url(#sombra)"/><circle cx="200" cy="200" r="132" fill="none" stroke="#e2dacb" stroke-width="2"/>`;
+  s += `<g>${desenharMassa(r)}</g><g>${desenharMolho(r)}</g>`;
+  EXTRAS.forEach(x => {
+    if (!esc.extras.has(x.id)) return;
+    const re = rng(x.id + esc.massa);
+    let g = '';
+    for (let i = 0; i < QTD[x.id]; i++) { const [px, py] = ponto(re, 78); g += FORMA[x.id](px, py, re); }
+    s += `<g class="${x.id === novo ? 'extra-in' : ''}">${g}</g>`;
+  });
+  const p = $('#prato');
+  p.innerHTML = s;
+  if (pop) { p.classList.remove('pop'); void p.getBBox(); p.classList.add('pop'); }
+}
+const qs = new URLSearchParams(location.search); // ex.: ?massa=penne&molho=sugo&extras=bacon,parmesao
+if (achar(MASSAS, qs.get('massa'))) esc.massa = qs.get('massa');
+if (achar(MOLHOS, qs.get('molho'))) esc.molho = qs.get('molho');
+if (qs.has('extras')) esc.extras = new Set(qs.get('extras').split(',').filter(x => achar(EXTRAS, x)));
+opcoes(); desenhar(false); conta();
+
+// ---------- da casa ----------
+const CASA = [
+  { id: 'c1', n: 'Espaguete à bolonhesa', d: 'Ragu cozido devagar e parmesão', p: 46, img: 'bolonhesa' },
+  { id: 'c2', n: 'Ravióli na manteiga de sálvia', d: 'Recheio de queijo e sálvia crocante', p: 54, img: 'ravioli' },
+  { id: 'c3', n: 'Pappardelle ao funghi', d: 'Cogumelos salteados e espinafre', p: 58, img: 'funghi' },
+  { id: 'c4', n: 'Carbonara da casa', d: 'Gema, pecorino e bacon crocante', p: 52, img: 'carbonara' },
+  { id: 'c5', n: 'Espaguete ao sugo', d: 'Tomate confit e manjericão', p: 42, img: 'sugo' }
+];
+const COPO = [{ id: 'b1', n: 'Taça de vinho tinto', p: 28 }, { id: 'b2', n: 'Chope 400 ml', p: 15 }, { id: 'b3', n: 'Aperol spritz', p: 32 }, { id: 'b4', n: 'Caipirinha de cupuaçu', p: 24 }];
+$('#pratos').innerHTML = CASA.map(x => `<article class="pr"><img src="img/${x.img}.jpg" alt="" loading="lazy"><div class="c"><h3>${x.n}</h3><p>${x.d}</p><div class="r"><span class="v">${NT.brl(x.p).replace(',00', '')}</span><button class="mais" data-add="${x.id}" aria-label="Pedir ${x.n}">+</button></div></div></article>`).join('');
+$('#copo').innerHTML = COPO.map(x => `<li><span>${x.n}</span><b>${NT.brl(x.p).replace(',00', '')}</b><button class="mais" data-add="${x.id}" aria-label="Pedir ${x.n}">+</button></li>`).join('');
+document.addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (!b) return; const x = CASA.concat(COPO).find(y => y.id === b.dataset.add); NT.add(x.id, x.n, x.p); });
+
+// ---------- agenda ----------
+const NOITES = { 2: ['Voz e violão', 'MPB e pop acústico'], 3: ['Brega e flashback', 'Para cantar junto'], 4: ['Samba de mesa', 'Roda no salão'], 5: ['Banda ao vivo', 'Pop rock e sertanejo'], 6: ['Pagode', 'A noite mais cheia da semana'], 0: ['Domingo de casa cheia', 'Música leve para fechar a semana'] };
+const res = NT.reserva($('#reserva'), {
+  horarios: ['18:00', '19:00', '19:30', '20:00', '20:30', '21:00', '22:00'], horaPadrao: 3, max: 30,
+  areas: ['Perto do palco', 'Salão', 'Mesa na praça'],
+  ocasioes: ['Aniversário', 'Jantar a dois', 'Ver o jogo', 'Confraternização'],
+  obs: 'Bolo, cadeirinha, juntar mesas…'
+});
+const hojeD = new Date();
+$('#semana').innerHTML = Array.from({ length: 7 }, (_, i) => {
+  const d = new Date(hojeD); d.setDate(d.getDate() + i);
+  const n = NOITES[d.getDay()], rot = i === 0 ? 'hoje' : i === 1 ? 'amanhã' : d.toLocaleDateString('pt-BR', { weekday: 'long' }).split('-')[0];
+  return n ? `<button class="noite${i === 0 ? ' hoje-n' : ''}" data-i="${i}"><span class="d">${rot}<small>${d.getDate()}/${d.getMonth() + 1} · 20h</small></span><span><b>${n[0]}</b><br><span class="t">${n[1]}</span></span><span class="r">Reservar</span></button>`
+           : `<div class="noite fechado"><span class="d">${rot}<small>${d.getDate()}/${d.getMonth() + 1}</small></span><span><b>Fechado</b><br><span class="t">A Cantina descansa às segundas</span></span><span></span></div>`;
+}).join('');
+$('#semana').addEventListener('click', e => {
+  const b = e.target.closest('[data-i]'); if (!b) return;
+  const d = new Date(hojeD); d.setDate(d.getDate() + +b.dataset.i);
+  document.querySelectorAll('#reserva [data-grupo="dia"] .nt-chip')[+b.dataset.i].click();
+  res.set('obs', 'Quero mesa para: ' + NOITES[d.getDay()][0]);
+  $('#reservar').scrollIntoView({ behavior: 'smooth' });
+});
+const nh = NOITES[hojeD.getDay()];
+$('#hoje-r').textContent = nh ? 'Hoje, a partir das 20h' : 'Hoje é segunda';
+$('#hoje-t').textContent = nh ? nh[0] + ' · ' + nh[1].toLowerCase() : 'A Cantina descansa. Volta amanhã com voz e violão.';
+</script>
+</body>
+</html>
