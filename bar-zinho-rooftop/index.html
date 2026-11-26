@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bar Zinho Rooftop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comum/mvp.css">
+<style>
+:root{--bg:#1b1430;--surface:#261d42;--text:#fbf4ff;--muted:#b8aad6;--accent:#ff8a3d;--accent-ink:#22110a;--line:#3a2e5e;--radius:16px;
+  --font-display:'Space Grotesk',sans-serif;--font-body:'Inter',system-ui,sans-serif}
+body{background:linear-gradient(180deg,#3b1f4f 0,#1b1430 340px) no-repeat,#1b1430}
+.tabs{background:#1b1430}
+input[type=date]{color-scheme:dark}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+window.MVP = {
+  id: 'zinho',
+  nome: 'Bar Zinho Rooftop',
+  local: 'Mercado de São Brás · terraço',
+  slogan: 'Pôr do sol, drinks regionais e música ao vivo no alto do mercado.',
+  whatsapp: '5591982309268', // trocar pelo WhatsApp do bar
+  abre: 16, fecha: 24,
+  abas: [['agenda', 'Agenda'], ['reserva', 'Reservar'], ['cardapio', 'Drinks e petiscos'], ['info', 'Como chegar']],
+  agenda: [
+    { dia: 'Qui', hora: '17h', titulo: 'Happy hour 2x1', desc: 'Caipirinhas regionais em dobro até as 20h.' },
+    { dia: 'Sex', hora: '19h', titulo: 'Voz e violão', desc: 'MPB e brega paraense ao vivo no terraço.' },
+    { dia: 'Sáb', hora: '17h', titulo: 'Pôr do sol + DJ', desc: 'Set de fim de tarde, chegue cedo para pegar a varanda.' },
+    { dia: 'Dom', hora: '16h', titulo: 'Samba de domingo', desc: 'Roda de samba e porção de bolinho de piracuí.' }
+  ],
+  reserva: {
+    titulo: 'Garanta sua mesa',
+    texto: 'Varanda é a mais disputada no pôr do sol. Para aniversário, reservamos espaço para o grupo.',
+    horarios: ['16:00', '17:00', '18:00', '19:00', '20:00', '21:00'],
+    max: 25,
+    areas: ['Varanda (vista do pôr do sol)', 'Mesa alta no balcão', 'Área coberta', 'Espaço para aniversário'],
+    ocasioes: ['Aniversário', 'Happy hour da empresa', 'Encontro', 'Despedida']
+  },
+  categorias: [
+    { nome: 'Drinks da casa', itens: [
+      { e: '🍹', n: 'Caipirinha de jambu', d: 'Cachaça, limão e jambu que treme a boca', p: 26 },
+      { e: '🍸', n: 'Gin tônica de cupuaçu', p: 32 },
+      { e: '🥃', n: 'Bacuri sour', d: 'Cachaça envelhecida, bacuri e limão', p: 30 },
+      { e: '🍹', n: 'Taperebá spritz', p: 29 }
+    ]},
+    { nome: 'Cervejas', itens: [
+      { e: '🍺', n: 'Chope pilsen 400 ml', p: 14 },
+      { e: '🍺', n: 'Cerveja artesanal paraense', d: 'Pergunte os rótulos do dia', p: 24 }
+    ]},
+    { nome: 'Petiscos', itens: [
+      { e: '🧆', n: 'Bolinho de piracuí (8 un.)', p: 34 },
+      { e: '🍤', n: 'Camarão empanado', d: 'Com maionese de tucupi', p: 48 },
+      { e: '🍟', n: 'Fritas com queijo do Marajó', p: 36 }
+    ]}
+  ],
+  info: {
+    endereco: 'Mercado de São Brás, terraço do 2º mezanino · Praça Lauro Sodré, São Brás, Belém',
+    horario: 'Fim de tarde e noite · confirme os dias no WhatsApp',
+    extras: [['🌇', 'Melhor horário', 'Pôr do sol entre 17h30 e 18h30']]
+  }
+};
+</script>
+<script src="../comum/mvp.js"></script>
+</body>
+</html>

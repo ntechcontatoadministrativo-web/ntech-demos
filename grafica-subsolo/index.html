@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gráfica do Mercado · Orçamento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comum/mvp.css">
+<style>
+:root{--bg:#f4f6f8;--surface:#fff;--text:#14181d;--muted:#5f6b78;--accent:#0a8fd6;--accent-ink:#fff;--line:#dde3e9;--radius:12px;
+  --font-display:'Inter',system-ui,sans-serif;--font-body:'Inter',system-ui,sans-serif}
+.hero h1{font-weight:800;letter-spacing:-.02em}
+.hero h1::after{content:'';display:block;width:84px;height:6px;margin-top:12px;background:linear-gradient(90deg,#0a8fd6 0 33%,#e6007e 33% 66%,#ffd200 66%)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+window.MVP = {
+  id: 'grafica',
+  nome: 'Gráfica do Mercado', // trocar pelo nome real da gráfica
+  local: 'Mercado de São Brás · subsolo',
+  slogan: 'Cartão, panfleto, adesivo e banner com preço na hora. Mande a arte e retire no mercado.',
+  whatsapp: '5591982309268', // trocar pelo WhatsApp da gráfica
+  abre: 8, fecha: 18,
+  abas: [['orcamento', 'Orçamento'], ['info', 'Como chegar']],
+  orcamento: true,
+  arte: 40,
+  pedido: {
+    rotuloTipo: 'Arte',
+    tipos: ['Vou enviar a arte por aqui', 'Vou levar no pendrive', 'Preciso de criação'],
+    obs: 'Cores, texto do cartão, prazo desejado...'
+  },
+  produtos: [
+    { e: '🪪', n: 'Cartão de visita', desc: 'Couché 300 g, 9 × 5 cm', unid: 'un.', prazo: '2 dias', variantes: [
+      { n: 'Frente colorida', p: { 100: 39, 250: 59, 500: 89, 1000: 139 } },
+      { n: 'Frente e verso + verniz', p: { 100: 59, 250: 89, 500: 129, 1000: 199 } }
+    ]},
+    { e: '📄', n: 'Panfleto', desc: 'Couché 90 g, colorido', unid: 'un.', prazo: '3 dias', variantes: [
+      { n: 'A6 (10 × 15 cm)', p: { 500: 79, 1000: 119, 2500: 229, 5000: 389 } },
+      { n: 'A5 (15 × 21 cm)', p: { 500: 129, 1000: 189, 2500: 379, 5000: 649 } }
+    ]},
+    { e: '🏷️', n: 'Adesivo', desc: 'Vinil com corte, ideal para embalagem', unid: 'un.', prazo: '3 dias', variantes: [
+      { n: 'Redondo 5 cm', p: { 100: 49, 250: 89, 500: 149, 1000: 249 } },
+      { n: 'Retangular 9 × 5 cm', p: { 100: 59, 250: 109, 500: 179, 1000: 299 } }
+    ]},
+    { e: '🖼️', n: 'Banner em lona', desc: 'Com bastão e corda', unid: 'un.', prazo: '1 dia', variantes: [
+      { n: '60 × 90 cm', p: { 1: 69, 2: 129, 5: 299 } },
+      { n: '90 × 120 cm', p: { 1: 119, 2: 219, 5: 499 } }
+    ]},
+    { e: '🖨️', n: 'Impressão A4', desc: 'Trabalhos, documentos, apostilas', unid: 'folhas', prazo: 'Na hora', variantes: [
+      { n: 'Preto e branco', p: { 10: 5, 50: 20, 100: 35 } },
+      { n: 'Colorida', p: { 10: 15, 50: 60, 100: 110 } }
+    ]}
+  ],
+  info: {
+    endereco: 'Mercado de São Brás, subsolo · Praça Lauro Sodré, São Brás, Belém',
+    horario: 'Confirme o horário no WhatsApp',
+    extras: [['📎', 'Envio de arte', 'PDF, PNG ou CorelDraw pelo WhatsApp'], ['🔑', 'No mesmo andar', 'Chaveiro e câmbio']]
+  }
+};
+</script>
+<script src="../comum/mvp.js"></script>
+</body>
+</html>

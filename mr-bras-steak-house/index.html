@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mr. Brás Steak House</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comum/mvp.css">
+<style>
+:root{--bg:#141210;--surface:#1f1b18;--text:#f3ece3;--muted:#a99d8f;--accent:#d4924a;--accent-ink:#1a120a;--line:#332c26;--radius:12px;
+  --font-display:'Playfair Display',serif;--font-body:'Inter',system-ui,sans-serif}
+input[type=date]{color-scheme:dark}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+window.MVP = {
+  id: 'mrbras',
+  nome: 'Mr. Brás Steak House',
+  local: 'Mercado de São Brás · varanda com vista',
+  slogan: 'Cortes na brasa com vista para a praça. Reserve sua mesa em 30 segundos.',
+  whatsapp: '5591982309268', // trocar pelo WhatsApp do restaurante
+  abre: 11, fecha: 22,
+  abas: [['reserva', 'Reservar mesa'], ['cardapio', 'Cardápio'], ['info', 'Como chegar']],
+  reserva: {
+    titulo: 'Reserve sua mesa',
+    texto: 'Escolha o dia, o horário e onde quer sentar. Confirmamos pelo WhatsApp.',
+    horarios: ['12:00', '12:30', '13:00', '13:30', '14:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00'],
+    max: 20,
+    areas: ['Varanda com vista', 'Salão climatizado', 'Tanto faz'],
+    ocasioes: ['Aniversário', 'Jantar a dois', 'Almoço de negócios', 'Comemoração em grupo']
+  },
+  categorias: [
+    { nome: 'Entradas', itens: [
+      { e: '🧀', n: 'Provoleta na brasa', d: 'Com orégano e azeite', p: 39 },
+      { e: '🥩', n: 'Carpaccio da casa', d: 'Alcaparras, parmesão e rúcula', p: 46 },
+      { e: '🍢', n: 'Linguiça artesanal', d: 'Com vinagrete e farofa', p: 34 }
+    ]},
+    { nome: 'Cortes (400 g)', itens: [
+      { e: '🥩', n: 'Picanha', d: 'Acompanha 2 guarnições', p: 129 },
+      { e: '🥩', n: 'Ancho', d: 'Acompanha 2 guarnições', p: 139 },
+      { e: '🥩', n: 'Bife de chorizo', d: 'Acompanha 2 guarnições', p: 119 },
+      { e: '🍖', n: 'T-bone (600 g)', d: 'Para dividir · 2 guarnições', p: 169 }
+    ]},
+    { nome: 'Guarnições', itens: [
+      { e: '🍟', n: 'Batata rústica', p: 22 },
+      { e: '🍚', n: 'Arroz biro-biro', p: 24 },
+      { e: '🌰', n: 'Farofa de castanha-do-pará', p: 22 },
+      { e: '🥗', n: 'Salada da casa', p: 26 }
+    ]},
+    { nome: 'Sobremesas e bebidas', itens: [
+      { e: '🍫', n: 'Petit gâteau de cupuaçu', p: 32 },
+      { e: '🍷', n: 'Taça de vinho tinto', p: 34 },
+      { e: '🍺', n: 'Chope 400 ml', p: 16 }
+    ]}
+  ],
+  info: {
+    endereco: 'Mercado de São Brás, 2º mezanino · Praça Lauro Sodré, São Brás, Belém',
+    horario: 'Almoço e jantar · confirme os dias no WhatsApp',
+    extras: [['🎂', 'Eventos', 'Grupos de até 20 pessoas com reserva antecipada']]
+  }
+};
+</script>
+<script src="../comum/mvp.js"></script>
+</body>
+</html>

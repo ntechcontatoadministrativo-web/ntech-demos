@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MVPs São Brás · NTECH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6f8;--surface:#fff;--text:#12161b;--muted:#5d6874;--accent:#2347d6;--line:#dfe3e8}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:32px 16px 48px}
+.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(28px,6vw,40px);letter-spacing:-.02em;line-height:1.1;margin:6px 0 10px}
+.lead{color:var(--muted);max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;margin-top:28px}
+.c{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.c h2{font-size:20px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:#eaf0ff;color:var(--accent)}
+.c h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:4px}
+.c ul{padding-left:18px}
+.c p,.c li{font-size:14.5px}
+.preco{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14px}
+.preco b{font-size:16px}
+.c a{margin-top:auto;display:block;text-align:center;background:var(--text);color:#fff;text-decoration:none;font-weight:700;padding:13px;border-radius:12px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:20px}
+.box h2{font-size:18px;margin-bottom:8px}
+.box ol,.box ul{padding-left:20px}
+.box li{margin:4px 0}
+small{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">NTECH · prospecção presencial · 26/11/2026</p>
+  <h1>MVPs para o Mercado de São Brás</h1>
+  <p class="lead">Quatro demonstrações prontas para mostrar no celular. Cada uma resolve uma dor diferente: pedido, reserva, eventos e orçamento. Os botões abrem o WhatsApp com a mensagem pronta, hoje apontando para o número da NTECH.</p>
+
+  <div class="grid">
+    <div class="c">
+      <span class="tag">Pedido sem fila</span>
+      <h2>Mizu Sushi</h2>
+      <h3>Por que escolhi</h3>
+      <p>Comida de pedido rápido no horário de pico do mercado (3 mil pessoas por dia). Fila no balcão é venda perdida.</p>
+      <h3>O que o MVP faz</h3>
+      <ul><li>Cardápio digital pelo QR da mesa</li><li>Carrinho com retirada ou consumo no local</li><li>Pedido chega organizado no WhatsApp</li></ul>
+      <div class="preco">Proposta: <b>R$ 600 de setup + R$ 89/mês</b><br><small>Upsell: painel de pedidos para a cozinha</small></div>
+      <a href="mizu-sushi/index.html">Abrir demonstração</a>
+    </div>
+    <div class="c">
+      <span class="tag">Reserva de ticket alto</span>
+      <h2>Mr. Brás Steak House</h2>
+      <h3>Por que escolhi</h3>
+      <p>Ticket médio alto e varanda com vista disputada. Uma mesa a mais por noite já paga a mensalidade.</p>
+      <h3>O que o MVP faz</h3>
+      <ul><li>Reserva com data, horário, área e ocasião</li><li>Cardápio de cortes elegante</li><li>Pedido de reserva já formatado para a equipe</li></ul>
+      <div class="preco">Proposta: <b>R$ 800 de setup + R$ 119/mês</b><br><small>Upsell: agenda de reservas com confirmação automática</small></div>
+      <a href="mr-bras-steak-house/index.html">Abrir demonstração</a>
+    </div>
+    <div class="c">
+      <span class="tag">Eventos e reservas</span>
+      <h2>Bar Zinho Rooftop</h2>
+      <h3>Por que escolhi</h3>
+      <p>Rooftop vive de agenda (happy hour, música, pôr do sol) e de grupos de aniversário, que trazem 10 a 20 pessoas de uma vez.</p>
+      <h3>O que o MVP faz</h3>
+      <ul><li>Agenda da semana com botão "reservar mesa"</li><li>Reserva por área e espaço para aniversário</li><li>Carta de drinks regionais</li></ul>
+      <div class="preco">Proposta: <b>R$ 800 de setup + R$ 119/mês</b><br><small>Upsell: lista de aniversariantes e lista VIP</small></div>
+      <a href="bar-zinho-rooftop/index.html">Abrir demonstração</a>
+    </div>
+    <div class="c">
+      <span class="tag">Orçamento na hora</span>
+      <h2>Gráfica do subsolo</h2>
+      <h3>Por que escolhi</h3>
+      <p>Toda gráfica perde tempo respondendo "quanto custa 500 panfletos?". Também pode virar parceira e indicar a NTECH para quem imprime cartão.</p>
+      <h3>O que o MVP faz</h3>
+      <ul><li>Calculadora de preço por produto, modelo e quantidade</li><li>Monta o orçamento e envia pelo WhatsApp</li><li>Catálogo com o "a partir de"</li></ul>
+      <div class="preco">Proposta: <b>R$ 700 de setup + R$ 99/mês</b><br><small>Upsell: upload de arte e acompanhamento do pedido</small></div>
+      <a href="grafica-subsolo/index.html">Abrir demonstração</a>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>Como apresentar (2 minutos)</h2>
+    <ol>
+      <li>Abra a demo <b>com o nome do negócio</b> e entregue o celular na mão do dono.</li>
+      <li>Peça para ele fazer um pedido ou uma reserva. A mensagem chega no WhatsApp da NTECH e você mostra na hora.</li>
+      <li>Diga: "Em 7 dias fica com o seu cardápio, suas fotos e o seu WhatsApp."</li>
+      <li>Feche o setup e combine a coleta do material.</li>
+    </ol>
+  </div>
+  <div class="box">
+    <h2>O que coletar quando fechar</h2>
+    <ul>
+      <li>Cardápio ou tabela de preços real e fotos dos pratos ou produtos</li>
+      <li>Logo, Instagram, WhatsApp e horários de funcionamento</li>
+      <li>Nome real da gráfica (a demo usa "Gráfica do Mercado")</li>
+    </ul>
+    <p style="margin-top:10px"><small>Itens, preços e eventos das demos são ilustrativos. Os preços das propostas são sugestão e precisam ser validados com o financeiro antes de ir.</small></p>
+  </div>
+</div>
+</body>
+</html>

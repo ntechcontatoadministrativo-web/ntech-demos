@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mizu Sushi · Pedidos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comum/mvp.css">
+<style>
+:root{--bg:#f7f3ec;--surface:#fffdf9;--text:#1d1a17;--muted:#6f675e;--accent:#c4291c;--accent-ink:#fff;--line:#e6ddd0;--radius:14px;
+  --font-display:'Shippori Mincho',serif;--font-body:'Inter',system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+window.MVP = {
+  id: 'mizu',
+  nome: 'Mizu Sushi',
+  local: 'Mercado de São Brás · 2º mezanino',
+  slogan: 'Peça pelo celular e retire no balcão sem fila, ou receba na sua mesa.',
+  whatsapp: '5591982309268', // trocar pelo WhatsApp do restaurante
+  abre: 10, fecha: 22,
+  abas: [['cardapio', 'Cardápio'], ['info', 'Como chegar']],
+  carrinho: true,
+  pedido: {
+    rotuloTipo: 'Como prefere',
+    tipos: ['Retirar no balcão', 'Comer no local (informe a mesa)'],
+    obs: 'Sem cebolinha, mesa da varanda...'
+  },
+  categorias: [
+    { nome: 'Combinados', itens: [
+      { e: '🍱', n: 'Combo Mercado (20 peças)', d: '6 uramaki, 6 hossomaki, 4 niguiri, 4 sashimi de salmão', p: 64.9 },
+      { e: '🍱', n: 'Combo Casal (40 peças)', d: 'Seleção da casa com hot roll e joe', p: 119.9 },
+      { e: '🍣', n: 'Combo Salmão (15 peças)', d: 'Só salmão: sashimi, niguiri e uramaki', p: 59.9 }
+    ]},
+    { nome: 'Temakis', itens: [
+      { e: '🌯', n: 'Temaki salmão completo', d: 'Salmão, cream cheese e cebolinha', p: 32.9 },
+      { e: '🌯', n: 'Temaki skin', d: 'Pele de salmão crocante com tarê', p: 26.9 },
+      { e: '🌯', n: 'Temaki camarão empanado', d: 'Camarão, cream cheese e molho tarê', p: 34.9 }
+    ]},
+    { nome: 'Quentes', itens: [
+      { e: '🔥', n: 'Hot roll (10 peças)', d: 'Salmão e cream cheese empanados', p: 29.9 },
+      { e: '🥟', n: 'Guioza (6 unidades)', d: 'Recheio de carne suína ou legumes', p: 24.9 },
+      { e: '🍤', n: 'Ebi furai (6 unidades)', d: 'Camarão empanado na farinha panko', p: 36.9 }
+    ]},
+    { nome: 'Bebidas', itens: [
+      { e: '🥤', n: 'Refrigerante lata', p: 7 },
+      { e: '🧃', n: 'Suco regional (cupuaçu ou taperebá)', p: 12 },
+      { e: '🍵', n: 'Chá verde gelado', p: 9 }
+    ]}
+  ],
+  info: {
+    endereco: 'Mercado de São Brás, 2º mezanino · Praça Lauro Sodré, São Brás, Belém',
+    horario: 'Todos os dias, das 10h às 22h',
+    extras: [['🚌', 'Acesso fácil', 'Em frente ao Terminal Rodoviário de São Brás']]
+  }
+};
+</script>
+<script src="../comum/mvp.js"></script>
+</body>
+</html>
