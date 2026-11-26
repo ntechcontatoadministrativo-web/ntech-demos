@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Roteiro de Visita · NTECH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6f8;--surface:#fff;--text:#12161b;--muted:#5d6874;--accent:#2347d6;--line:#dfe3e8;--fala:#eef3ff;--ok:#127a46}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;font-size:16px}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 56px}
+.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(28px,7vw,38px);letter-spacing:-.02em;line-height:1.1;margin:6px 0 10px}
+.lead{color:var(--muted)}
+nav{display:flex;gap:8px;overflow-x:auto;margin:20px -16px 0;padding:0 16px 4px;scrollbar-width:none}
+nav a{flex:none;font-size:14px;font-weight:600;text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:7px 14px}
+section{scroll-margin-top:12px}
+h2{font-size:22px;letter-spacing:-.01em;margin:36px 0 12px}
+h3{font-size:17px;margin:18px 0 6px}
+p,li{margin:6px 0}
+ul,ol{padding-left:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.fala{background:var(--fala);border-left:4px solid var(--accent);border-radius:0 12px 12px 0;padding:12px 14px;margin:10px 0;font-size:15.5px}
+.fala b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.passo{display:flex;gap:12px;align-items:flex-start}
+.passo .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--text);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;margin-top:2px}
+.tempo{font-size:12px;font-weight:700;color:var(--muted)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:10px 0}
+summary{cursor:pointer;padding:14px 18px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-size:20px;line-height:1;color:var(--muted)}
+details[open] summary::after{content:'−'}
+details .in{padding:0 18px 16px}
+.check li{list-style:none;margin-left:-22px;padding-left:28px;position:relative}
+.check li::before{content:'☐';position:absolute;left:0;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:#eaf0ff;color:var(--accent);margin-right:6px}
+.preco{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:15px}
+.preco span:nth-child(even){font-weight:700;text-align:right}
+a.demo{color:var(--accent);font-weight:700}
+small,.muted{color:var(--muted)}
+.ok{color:var(--ok);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">NTECH · Mercado de São Brás</p>
+  <h1>Roteiro de visita</h1>
+  <p class="lead">Leia inteiro uma vez antes de sair. Durante a visita, use só os blocos azuis, que são as falas.</p>
+  <nav>
+    <a href="#antes">Antes</a><a href="#ordem">Ordem</a><a href="#estrutura">Estrutura</a><a href="#negocios">Por negócio</a><a href="#objecoes">Objeções</a><a href="#precos">Preços</a><a href="#depois">Depois</a>
+  </nav>
+
+  <section id="antes">
+    <h2>1. Antes de sair</h2>
+    <div class="card"><ul class="check">
+      <li>Celular com mais de 70% de bateria e dados móveis (não conte com o Wi-Fi do mercado)</li>
+      <li>Abrir cada demo uma vez e fazer um pedido teste: a mensagem tem que chegar no WhatsApp da NTECH</li>
+      <li>Avisar o Yuri: durante a visita vão chegar pedidos de teste no WhatsApp dele</li>
+      <li>Ver o Instagram e o Google Maps de cada negócio e anotar o que falta (sem site, sem cardápio, horário errado)</li>
+      <li>Combinar quem fala e quem anota, se forem dois. Nunca os dois falando ao mesmo tempo</li>
+      <li>Ir de terça a quinta, entre 14h e 17h, fora do almoço e do happy hour</li>
+      <li>Abrir no celular o site da Kinusty (kinusty.onrender.com) para mostrar como case</li>
+    </ul></div>
+  </section>
+
+  <section id="ordem">
+    <h2>2. Ordem da visita</h2>
+    <div class="card">
+      <div class="passo"><span class="n">1</span><div><b>Gráfica (subsolo)</b><br><small>Aquecimento. Conversa mais fácil e pode virar parceira que indica a NTECH.</small></div></div>
+      <div class="passo"><span class="n">2</span><div><b>Mizu Sushi</b><br><small>Dor clara (fila), demo rápida de mostrar.</small></div></div>
+      <div class="passo"><span class="n">3</span><div><b>Mr. Brás Steak House</b><br><small>Maior ticket. Chegue já com o ritmo da conversa pegando.</small></div></div>
+      <div class="passo"><span class="n">4</span><div><b>Bar Zinho Rooftop</b><br><small>Por último, antes do movimento de fim de tarde começar.</small></div></div>
+      <p class="muted" style="margin-top:10px">No caminho, anote outros negócios do 1º mezanino que pareçam bons alvos para a próxima rodada.</p>
+    </div>
+  </section>
+
+  <section id="estrutura">
+    <h2>3. Estrutura de toda abordagem</h2>
+    <p class="muted">Em torno de 5 minutos. O objetivo da visita <b>não é fechar na hora</b>, é sair com o WhatsApp do decisor e uma conversa marcada. Se ele quiser fechar na hora, ótimo.</p>
+
+    <div class="card">
+      <div class="passo"><span class="n">1</span><div><b>Abrir e pedir licença</b> <span class="tempo">· 15 s</span></div></div>
+      <div class="fala"><b>Fala</b>Boa tarde! Tudo bem? Meu nome é ___, sou da NTECH, uma empresa aqui de Belém que faz sites e sistemas para comércio. O responsável pela loja está por aqui? É coisa rápida, dois minutinhos.</div>
+      <p class="muted">Se não for o dono: pergunte o nome dele e o melhor horário para encontrá-lo. Ver <a href="#semdono">"Quando o dono não está"</a>.</p>
+    </div>
+
+    <div class="card">
+      <div class="passo"><span class="n">2</span><div><b>Perguntar antes de mostrar</b> <span class="tempo">· 1 min</span></div></div>
+      <p>Faça <b>uma</b> pergunta sobre a dor, ouça a resposta e repita o que ele disse com as palavras dele. Essas perguntas estão em cada negócio abaixo.</p>
+    </div>
+
+    <div class="card">
+      <div class="passo"><span class="n">3</span><div><b>Entregar o celular na mão dele</b> <span class="tempo">· 2 min</span></div></div>
+      <div class="fala"><b>Fala</b>Pensando nisso, a gente montou um exemplo com o nome de vocês. Pega aqui, faz de conta que você é cliente e faz um pedido.</div>
+      <p>Deixe ele mexer sozinho. Quando enviar, mostre a mensagem chegando no WhatsApp:</p>
+      <div class="fala"><b>Fala</b>Olha, chegou assim, organizado, com nome, itens e total. Ninguém precisa digitar nada. No seu, chega direto no seu WhatsApp.</div>
+    </div>
+
+    <div class="card">
+      <div class="passo"><span class="n">4</span><div><b>Fazer a oferta</b> <span class="tempo">· 1 min</span></div></div>
+      <div class="fala"><b>Fala</b>A gente coloca esse no ar com o seu cardápio, suas fotos e o seu WhatsApp em até 7 dias. É um valor de implantação mais uma mensalidade pequena, que cobre hospedagem, ajustes e suporte. Se mudar preço ou prato, é só mandar mensagem que a gente atualiza.</div>
+      <p>Fale o preço só se ele perguntar ou se demonstrar interesse claro. Veja a <a href="#precos">tabela</a>.</p>
+    </div>
+
+    <div class="card">
+      <div class="passo"><span class="n">5</span><div><b>Fechar o próximo passo</b> <span class="tempo">· 30 s</span></div></div>
+      <div class="fala"><b>Fala</b>Posso te mandar esse link no WhatsApp para você mostrar para o seu sócio/equipe? Qual o seu número?</div>
+      <p>Saia sempre com: <b>nome do decisor + WhatsApp + data do retorno</b>. Mande o link na frente dele, assim o número já fica salvo dos dois lados.</p>
+    </div>
+  </section>
+
+  <section id="negocios">
+    <h2>4. Por negócio</h2>
+
+    <details open>
+      <summary>Gráfica (subsolo) <span class="tag">orçamento + parceria</span></summary>
+      <div class="in">
+        <p><b>Dor:</b> passa o dia respondendo preço no balcão e no WhatsApp.</p>
+        <div class="fala"><b>Pergunta</b>Quantas vezes por dia alguém pergunta "quanto fica 500 panfletos" ou "quanto é o cartão"?</div>
+        <p><b>Demo:</b> <a class="demo" href="grafica-subsolo/">grafica-subsolo</a>. Peça para ele montar um orçamento de cartão de visita e mostre o preço aparecendo na hora.</p>
+        <div class="fala"><b>Fala</b>Você manda esse link para quem pergunta preço. O cliente já chega aqui sabendo o valor e com a arte pronta, e você para de responder a mesma coisa vinte vezes.</div>
+        <p><b>Parceria:</b> ao final, proponha a indicação mútua.</p>
+        <div class="fala"><b>Fala</b>E outra coisa: muita gente que vem fazer cartão aqui está abrindo negócio e vai precisar de site. Se você indicar a gente, te dou uma comissão por cliente fechado, e a gente indica vocês para impressão.</div>
+        <p class="muted">Valor da comissão: combinar entre os sócios antes de ir.</p>
+        <p class="muted">Antes de tudo, descubra o <b>nome real</b> da gráfica: a demo usa "Gráfica do Mercado". Se ele perguntar, diga que trocam o nome em minutos.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Mizu Sushi <span class="tag">pedido sem fila</span></summary>
+      <div class="in">
+        <p><b>Dor:</b> fila no balcão nos horários de pico, quem vê a fila desiste e vai para outro box.</p>
+        <div class="fala"><b>Pergunta</b>No horário de almoço e no fim de semana, a fila aqui fica grande? Vocês sentem que perdem cliente que desiste de esperar?</div>
+        <p><b>Demo:</b> <a class="demo" href="mizu-sushi/">mizu-sushi</a>. Peça para ele montar um combo + temaki e enviar como "comer no local".</p>
+        <div class="fala"><b>Fala</b>A ideia é um QR na mesa e no balcão. O cliente pede sentado, sem fila, e o pedido chega pronto para a cozinha. Quem está na fila do vizinho vê o QR e pede de vocês.</div>
+        <p><b>Próximo passo (upsell):</b> tela de pedidos para a cozinha, sem depender do WhatsApp.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Mr. Brás Steak House <span class="tag">reserva</span></summary>
+      <div class="in">
+        <p><b>Dor:</b> reserva por ligação ou direct, informação incompleta, mesa da varanda disputada, cliente que não aparece.</p>
+        <div class="fala"><b>Pergunta</b>Como vocês recebem reserva hoje? Já aconteceu de anotar errado ou o cliente não aparecer?</div>
+        <p><b>Demo:</b> <a class="demo" href="mr-bras-steak-house/">mr-bras-steak-house</a>. Peça para ele reservar a varanda para 4 pessoas, ocasião "Aniversário".</p>
+        <div class="fala"><b>Fala</b>A reserva chega completa: dia, hora, quantas pessoas, onde quer sentar e se é aniversário. Dá para preparar a mesa antes. Num restaurante de ticket como o de vocês, uma mesa a mais por semana já paga o sistema.</div>
+        <p><b>Próximo passo (upsell):</b> agenda de reservas com confirmação e lembrete automático no dia (reduz quem não aparece).</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Bar Zinho Rooftop <span class="tag">eventos + reserva</span></summary>
+      <div class="in">
+        <p><b>Dor:</b> a programação fica perdida no Instagram, e aniversários (grupos grandes) chegam por direct sem organização.</p>
+        <div class="fala"><b>Pergunta</b>Vocês fecham muito aniversário e grupo aqui em cima? Como o cliente fica sabendo da programação da semana?</div>
+        <p><b>Demo:</b> <a class="demo" href="bar-zinho-rooftop/">bar-zinho-rooftop</a>. Comece pela aba Agenda e clique em "Reservar mesa" num evento: o formulário já vem preenchido.</p>
+        <div class="fala"><b>Fala</b>Esse link vai na bio do Instagram. A pessoa vê o show de sexta e já reserva a mesa ali mesmo. Aniversário chega com quantas pessoas e qual área, sem ficar no vai e volta do direct.</div>
+        <p><b>Próximo passo (upsell):</b> lista de aniversariantes e lista VIP com nome na portaria.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="objecoes">
+    <h2>5. Objeções</h2>
+    <details><summary>"Já tenho Instagram"</summary><div class="in">
+      <div class="fala"><b>Resposta</b>O Instagram traz o cliente. Isso aqui é o que transforma a visita em pedido. Fica no link da bio: quem clica já pede ou reserva, sem esperar resposta no direct.</div></div></details>
+    <details><summary>"Já uso iFood / aplicativo"</summary><div class="in">
+      <div class="fala"><b>Resposta</b>Ótimo para delivery. Mas para quem está aqui dentro do mercado, ou já é seu cliente, faz sentido pagar comissão em cada pedido? Aqui a mensalidade é fixa, sem taxa por pedido.</div></div></details>
+    <details><summary>"Está caro" / "Não tenho dinheiro agora"</summary><div class="in">
+      <div class="fala"><b>Resposta</b>Entendo. Quanto custa para você uma mesa vazia ou um cliente que desistiu da fila? Se o sistema trouxer dois ou três clientes a mais por mês, ele se paga. E dá para parcelar a implantação.</div>
+      <p class="muted">Concessões permitidas, nesta ordem: parcelar o setup em 2x → primeiro mês sem mensalidade. Não baixar a mensalidade.</p></div></details>
+    <details><summary>"Vou pensar" / "Preciso falar com meu sócio"</summary><div class="in">
+      <div class="fala"><b>Resposta</b>Claro. Te mando o link agora para você mostrar para ele. Fica melhor eu passar aqui quinta ou te chamo no WhatsApp na quarta?</div>
+      <p class="muted">Sempre feche uma data concreta. "Qualquer dia" é um não educado.</p></div></details>
+    <details><summary>"Não tenho tempo para cuidar disso"</summary><div class="in">
+      <div class="fala"><b>Resposta</b>Você não precisa cuidar. Você me manda o cardápio e as fotos, a gente monta tudo. Mudou um preço? Manda um áudio e a gente atualiza.</div></div></details>
+    <details><summary>"E se eu quiser cancelar?"</summary><div class="in">
+      <div class="fala"><b>Resposta</b>Sem fidelidade longa. Se não estiver trazendo resultado, você cancela. A gente prefere que você fique porque está funcionando.</div>
+      <p class="muted">Confirmar a regra de cancelamento no contrato padrão antes de prometer.</p></div></details>
+    <details><summary>"Vocês já fizeram isso para alguém?"</summary><div class="in">
+      <div class="fala"><b>Resposta</b>Sim, a gente já atende clientes aqui de Belém. Olha esse aqui. <span class="muted">(Mostre o site da Kinusty no celular.)</span> Somos daqui, se precisar a gente vem pessoalmente.</div></div></details>
+  </section>
+
+  <section id="precos">
+    <h2>6. Preços de referência</h2>
+    <div class="card">
+      <div class="preco">
+        <span>Mizu Sushi: cardápio + pedido</span><span>R$ 600 + R$ 89/mês</span>
+        <span>Mr. Brás: reserva + cardápio</span><span>R$ 800 + R$ 119/mês</span>
+        <span>Bar Zinho: agenda + reserva + carta</span><span>R$ 800 + R$ 119/mês</span>
+        <span>Gráfica: orçamento + catálogo</span><span>R$ 700 + R$ 99/mês</span>
+      </div>
+      <p class="muted" style="margin-top:10px">Sugestão de preço: validar com o financeiro antes de sair. Entrega em até 7 dias depois de receber o material.</p>
+    </div>
+  </section>
+
+  <section id="depois">
+    <h2>7. Quando o dono não está e depois da visita</h2>
+    <div class="card" id="semdono">
+      <h3 style="margin-top:0">Quando o dono não está</h3>
+      <div class="fala"><b>Fala</b>Sem problema! Qual o nome dele e qual o melhor horário para encontrá-lo? Posso deixar um link com você para mostrar para ele?</div>
+      <p>Anote o nome do funcionário que atendeu. No retorno, cite ele: "o ___ me disse para voltar nesse horário".</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Logo depois de cada visita</h3>
+      <ul class="check">
+        <li>Registrar no NTECH Hub: negócio, decisor, WhatsApp, dor que ele falou, próximo passo e data</li>
+        <li>Anotar a frase exata que ele usou para descrever a dor. Ela entra na proposta</li>
+      </ul>
+    </div>
+
+    <h3>Follow-up no WhatsApp</h3>
+    <div class="fala"><b>No mesmo dia</b>Oi, ___! Aqui é o ___ da NTECH, que passou aí hoje. Segue o exemplo que te mostrei: [link]. Qualquer dúvida é só chamar!</div>
+    <div class="fala"><b>2 dias depois</b>Oi, ___! Conseguiu mostrar o exemplo para o seu sócio/equipe? Se quiser, já te mando a proposta certinha com os valores.</div>
+    <div class="fala"><b>7 dias depois</b>Oi, ___! Vou montar mais dois sistemas aqui no mercado este mês e tenho vaga para começar o seu na semana que vem. Quer que eu reserve?</div>
+    <p class="muted">Só use a mensagem de 7 dias se for verdade que há outros projetos em andamento. Depois dela, se não responder, volte em 30 dias.</p>
+
+    <h3>Fechou?</h3>
+    <ul>
+      <li>Pedir: cardápio ou tabela de preços, fotos, logo, WhatsApp, Instagram e horários</li>
+      <li>Combinar a forma de pagamento do setup (Pix ou link do Mercado Pago)</li>
+      <li>Avisar no grupo dos sócios e criar o projeto no Hub</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>
