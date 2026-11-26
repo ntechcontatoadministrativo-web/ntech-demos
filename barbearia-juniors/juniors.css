@@ -1,0 +1,15 @@
+/* Identidade da Barbearia Juniors: cores do poste de barbeiro e tipografia de letreiro. */
+:root{
+  --poste:#1f3fe0;--poste-esc:#142a9e;--sangue:#ff3b2f;--ouro:#ffc21a;--ceu:#5fd4ff;
+  --papel:#eef0f6;--tinta:#0f1424;--cinza:#5b6275;--fio:#d7dbe6;
+  --disp:'Big Shoulders Display',Impact,sans-serif;--fonte:'Figtree',system-ui,sans-serif;
+  --nt-bg:var(--papel);--nt-surface:#fff;--nt-text:var(--tinta);--nt-muted:var(--cinza);--nt-line:var(--fio);
+  --nt-accent:var(--poste);--nt-ink:#fff;--nt-radius:14px;--nt-font:var(--fonte);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--papel);color:var(--tinta);font:16px/1.55 var(--fonte);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+[hidden]{display:none!important}
+.g{padding-inline:20px;max-width:1040px;margin-inline:auto}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 22px;border-radius:14px;border:0;background:var(--poste);color:#fff;font:800 16px/1 var(--fonte);text-decoration:none;cursor:pointer}
+.bt:active{transform:scale(.98)}

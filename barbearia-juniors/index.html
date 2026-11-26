@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f3fe0">
+<title>Barbearia Juniors · Agendar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comum/nt-core.css">
+<link rel="stylesheet" href="juniors.css">
+<style>
+/* ---------- topo ---------- */
+.topo{position:relative;background:var(--poste);color:#fff;overflow:hidden;isolation:isolate}
+.poste{position:absolute;top:0;bottom:0;right:clamp(14px,4vw,48px);width:clamp(26px,5vw,44px);z-index:-1;border-radius:99px;
+  background:repeating-linear-gradient(-45deg,var(--sangue) 0 16px,#fff 16px 32px,var(--poste-esc) 32px 48px,#fff 48px 64px);background-size:100% 90.5px;animation:gira 3.2s linear infinite;opacity:.95}
+@keyframes gira{to{background-position:0 90.5px}}
+.topo .g{padding-top:26px;padding-bottom:40px}
+.marca-l{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;padding-right:clamp(40px,8vw,80px)}
+.marca-l a{color:#fff;opacity:.85}
+.nome{font:900 clamp(84px,23vw,300px)/.8 var(--disp);letter-spacing:-.01em;text-transform:uppercase;margin:36px 0 10px -4px}
+.sub{font-size:clamp(18px,2.6vw,22px);max-width:26ch;font-weight:500;line-height:1.35}
+.prox{display:inline-flex;align-items:center;gap:10px;margin-top:24px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:12px 16px;font-weight:600;max-width:calc(100% - 60px)}
+.prox i{flex:none;width:10px;height:10px;border-radius:50%;background:#5dff8f;box-shadow:0 0 0 5px rgba(93,255,143,.22)}
+.prox b{font-weight:800}
+.topo .acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-right:60px}
+.topo .bt{background:#fff;color:var(--poste)}
+.topo .bt.sec{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+
+/* ---------- fluxo ---------- */
+.fluxo{padding-top:56px;padding-bottom:140px}
+.passo{padding-top:44px;scroll-margin-top:16px}
+.passo:first-child{padding-top:0}
+.ph{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
+.ph .n{font:900 44px/1 var(--disp);color:var(--poste)}
+.ph h2{font:900 clamp(30px,5vw,42px)/1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.ph .ok{margin-left:auto;font-size:14px;font-weight:700;color:var(--cinza)}
+.servs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+.serv{display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;background:#fff;border:2px solid transparent;border-radius:16px;padding:16px;font:inherit;color:var(--tinta);cursor:pointer;box-shadow:0 1px 0 var(--fio)}
+.serv b{font-size:17px;font-weight:800}
+.serv .pr{font:900 24px/1 var(--disp);grid-row:1/3;grid-column:2;align-self:center}
+.serv small{color:var(--cinza);font-size:14px}
+.serv .dur{grid-column:1;font-size:13px;font-weight:700;color:var(--poste)}
+.serv[aria-pressed=true],.barb[aria-pressed=true]{border-color:var(--poste);background:#f4f6ff;box-shadow:0 0 0 3px rgba(31,63,224,.15)}
+.barbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.barb{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:2px solid transparent;border-radius:16px;padding:14px;font:inherit;color:var(--tinta);cursor:pointer;box-shadow:0 1px 0 var(--fio)}
+.av{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:900 24px/1 var(--disp);color:var(--tinta);background:var(--c)}
+.av.todos{background:conic-gradient(var(--sangue) 0 33%,var(--ouro) 0 66%,var(--ceu) 0)}
+.barb b{display:block;font-weight:800}
+.barb small{color:var(--cinza);font-size:13px}
+.dias{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px 6px}
+.dias::-webkit-scrollbar{display:none}
+.dia{flex:none;width:64px;text-align:center;background:#fff;border:2px solid transparent;border-radius:14px;padding:10px 4px;font:inherit;color:var(--tinta);cursor:pointer;box-shadow:0 1px 0 var(--fio)}
+.dia small{display:block;font-size:12px;font-weight:700;color:var(--cinza);text-transform:lowercase}
+.dia b{font:900 26px/1.1 var(--disp)}
+.dia[aria-pressed=true]{background:var(--poste);color:#fff}
+.dia[aria-pressed=true] small{color:#cdd6ff}
+.dia:disabled{opacity:.4;cursor:not-allowed}
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:16px}
+.hora{background:#fff;border:2px solid transparent;border-radius:12px;padding:12px 0;font:800 16px/1 var(--fonte);color:var(--tinta);cursor:pointer;box-shadow:0 1px 0 var(--fio);font-variant-numeric:tabular-nums}
+.hora:disabled{background:transparent;box-shadow:none;color:#a6acbb;text-decoration:line-through;cursor:not-allowed}
+.hora[aria-pressed=true]{background:var(--sangue);color:#fff}
+.vazio{padding:22px;background:#fff;border-radius:16px;color:var(--cinza);margin-top:16px}
+.info-h{margin-top:12px;font-size:14px;color:var(--cinza);font-weight:600}
+.dados{display:grid;gap:12px;max-width:560px}
+.dados label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.dados input{width:100%;font:16px var(--fonte);padding:14px;border-radius:12px;border:2px solid var(--fio);background:#fff;color:var(--tinta)}
+.dados input:focus{border-color:var(--poste);outline:0}
+
+/* ---------- barra de resumo ---------- */
+.resumo{position:fixed;left:12px;right:12px;bottom:12px;z-index:10;max-width:720px;margin:0 auto;display:flex;align-items:center;gap:14px;background:var(--tinta);color:#fff;border-radius:18px;padding:12px 12px 12px 18px;box-shadow:0 20px 40px -12px rgba(15,20,36,.5)}
+.resumo .t{flex:1;min-width:0;font-size:14px;line-height:1.3}
+.resumo .t b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.resumo .t span{color:#b9c0d6}
+.resumo .bt{flex:none;background:var(--sangue)}
+.nt-badge{bottom:96px}
+
+/* ---------- meus horários ---------- */
+.meus{margin-top:56px}
+.reserva{display:flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:14px 16px;margin-top:10px;box-shadow:0 1px 0 var(--fio)}
+.reserva .q{font:900 30px/1 var(--disp);color:var(--poste);min-width:72px}
+.reserva .t{flex:1;font-size:14px;color:var(--cinza)}
+.reserva .t b{display:block;color:var(--tinta);font-size:16px}
+.reserva button{background:none;border:0;color:var(--sangue);font:700 14px var(--fonte);cursor:pointer;padding:8px}
+
+/* ---------- confirmação ---------- */
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:end center;background:rgba(15,20,36,.6);opacity:0;pointer-events:none;transition:opacity .25s}
+.modal.on{opacity:1;pointer-events:auto}
+.ticket{width:min(100%,520px);background:var(--papel);border-radius:26px 26px 0 0;padding:26px 20px 28px;transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.9,.3,1.05);max-height:94vh;overflow:auto}
+.modal.on .ticket{transform:none}
+@media (min-width:640px){.modal{place-items:center}.ticket{border-radius:26px}}
+.ok-ic{width:58px;height:58px;border-radius:50%;background:#18b85c;color:#fff;display:grid;place-items:center;font-size:30px;margin-bottom:14px;animation:pop .5s cubic-bezier(.2,1.6,.4,1) .2s both}
+@keyframes pop{from{transform:scale(0)}}
+.ticket h2{font:900 40px/1 var(--disp);text-transform:uppercase}
+.ticket .sub2{color:var(--cinza);margin:6px 0 18px}
+.bilhete{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--fio)}
+.bilhete .top{background:var(--poste);color:#fff;padding:18px;display:flex;justify-content:space-between;align-items:end}
+.bilhete .top .h{font:900 64px/.85 var(--disp)}
+.bilhete .top .d{text-align:right;font-weight:700;text-transform:capitalize}
+.bilhete .corpo{padding:16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:2px dashed var(--fio)}
+.bilhete .corpo small{display:block;color:var(--cinza);font-size:12px;font-weight:700}
+.bilhete .corpo b{font-size:16px}
+.bilhete .cod{font:900 26px/1 var(--disp);letter-spacing:.06em;color:var(--sangue)}
+.ticket .bts{display:grid;gap:10px;margin-top:18px}
+.ticket .bt{width:100%}
+.ticket .bt.sec{background:#fff;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--fio)}
+.rodape{padding:30px 0 120px;color:var(--cinza);font-size:14px;border-top:1px solid var(--fio);display:flex;flex-wrap:wrap;gap:8px 20px}
+.rodape a{color:var(--tinta);font-weight:700}
+</style>
+</head>
+<body>
+<script src="../comum/nt-intro.js" data-nome="Barbearia Juniors"></script>
+
+<header class="topo">
+  <span class="poste" aria-hidden="true"></span>
+  <div class="g">
+    <div class="marca-l"><span>Mercado de São Brás · Belém</span><a href="cartao.html">Nosso cartão</a></div>
+    <h1 class="nome">Juniors</h1>
+    <p class="sub">Escolha o corte, o barbeiro e o horário. Sem esperar resposta no WhatsApp.</p>
+    <p class="prox" id="prox"><i></i><span></span></p>
+    <div class="acoes">
+      <a class="bt" href="#servico">Agendar agora</a>
+      <a class="bt sec" href="#meus" id="ver-meus" hidden>Meus horários</a>
+    </div>
+  </div>
+</header>
+
+<main class="g fluxo">
+  <section class="passo" id="servico" aria-labelledby="t1">
+    <div class="ph"><span class="n">1</span><h2 id="t1">Serviço</h2></div>
+    <div class="servs" id="servs" role="group" aria-label="Serviço"></div>
+  </section>
+
+  <section class="passo" id="barbeiro" aria-labelledby="t2">
+    <div class="ph"><span class="n">2</span><h2 id="t2">Barbeiro</h2></div>
+    <div class="barbs" id="barbs" role="group" aria-label="Barbeiro"></div>
+  </section>
+
+  <section class="passo" id="quando" aria-labelledby="t3">
+    <div class="ph"><span class="n">3</span><h2 id="t3">Dia e horário</h2><span class="ok" id="livres"></span></div>
+    <div class="dias" id="dias" role="group" aria-label="Dia"></div>
+    <div class="horas" id="horas" role="group" aria-label="Horário"></div>
+    <p class="info-h" id="info-h"></p>
+  </section>
+
+  <section class="passo" id="voce" aria-labelledby="t4">
+    <div class="ph"><span class="n">4</span><h2 id="t4">Seus dados</h2></div>
+    <div class="dados">
+      <div><label for="nome">Nome</label><input id="nome" autocomplete="name" placeholder="Como te chamamos"></div>
+      <div><label for="tel">WhatsApp</label><input id="tel" type="tel" autocomplete="tel" placeholder="(91) 9…"></div>
+    </div>
+  </section>
+
+  <section class="meus" id="meus" hidden aria-labelledby="t5">
+    <div class="ph"><h2 id="t5">Meus horários</h2></div>
+    <div id="lista-meus"></div>
+  </section>
+</main>
+
+<footer class="g rodape">
+  <span>Site e agenda feitos pela NTECH · demonstração</span>
+  <a href="painel.html">Área do barbeiro</a>
+  <a href="cartao.html">Cartão NFC</a>
+</footer>
+
+<div class="resumo" id="resumo"><div class="t" id="resumo-t"></div><button class="bt" id="confirmar">Continuar</button></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="t-ok"><div class="ticket" id="ticket"></div></div>
+
+<script src="../comum/nt-core.js"></script>
+<script src="juniors.js"></script>
+<script>
+NT.init({ id: 'juniors', nome: J.cfg.nome, whatsapp: J.cfg.whatsapp });
+const $ = s => document.querySelector(s);
+const est = { serv: null, barb: undefined, dia: null, ini: null, quem: null };
+const dur = () => est.serv ? Math.ceil(J.serv(est.serv).min / 30) * 30 : 30;
+const diaTxt = (k, o = { weekday: 'long', day: 'numeric', month: 'long' }) => J.deChave(k).toLocaleDateString('pt-BR', o);
+
+// ---------- 1. serviço ----------
+$('#servs').innerHTML = J.cfg.servicos.map(s => `
+  <button class="serv" data-s="${s.id}" aria-pressed="false"><b>${s.n}</b><span class="pr">R$ ${s.p}</span><small>${s.d}</small><span class="dur">${s.min} min</span></button>`).join('');
+$('#servs').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; est.serv = b.dataset.s; est.ini = null; marca('#servs', b); horas(); resumo(); proximo('#barbeiro', est.barb !== undefined); });
+
+// ---------- 2. barbeiro ----------
+$('#barbs').innerHTML = `<button class="barb" data-b="" aria-pressed="false"><span class="av todos"></span><span><b>Qualquer um</b><small>O primeiro livre</small></span></button>` +
+  J.cfg.barbeiros.map(b => `<button class="barb" data-b="${b.id}" aria-pressed="false"><span class="av" style="--c:${b.cor}">${b.n[0]}</span><span><b>${b.n}</b><small>${b.e}</small></span></button>`).join('');
+$('#barbs').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (!b) return; est.barb = b.dataset.b || null; est.ini = null; marca('#barbs', b); horas(); resumo(); proximo('#quando', !!est.dia && est.ini !== null); });
+
+// ---------- 3. dia e hora ----------
+const hoje = new Date();
+const dias = Array.from({ length: 14 }, (_, i) => { const d = new Date(hoje); d.setDate(d.getDate() + i); return d; });
+$('#dias').innerHTML = dias.map((d, i) => {
+  const fechado = !J.cfg.horario(d);
+  return `<button class="dia" data-d="${J.chave(d)}" aria-pressed="false"${fechado ? ' disabled title="Fechado"' : ''}><small>${i === 0 ? 'hoje' : i === 1 ? 'amanhã' : d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '')}</small><b>${d.getDate()}</b></button>`;
+}).join('');
+$('#dias').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b || b.disabled) return; est.dia = b.dataset.d; est.ini = null; marca('#dias', b); horas(); resumo(); });
+function horas() {
+  if (!est.dia) { $('#horas').innerHTML = ''; return; }
+  const hs = J.horarios(est.dia, est.barb || null, dur()), livres = hs.filter(h => h.barbeiro);
+  $('#livres').textContent = livres.length ? `${livres.length} horários livres` : '';
+  $('#horas').innerHTML = livres.length ? hs.map(h => `<button class="hora" data-h="${h.ini}" data-q="${h.barbeiro || ''}" aria-pressed="${h.ini === est.ini}"${h.barbeiro ? '' : ' disabled'}>${J.hora(h.ini)}</button>`).join('')
+    : `<div class="vazio">Sem horário livre nesse dia${est.barb ? ' com ' + J.barb(est.barb).n : ''}. Tente outro dia${est.barb ? ' ou "Qualquer um"' : ''}.</div>`;
+  $('#info-h').textContent = est.serv ? `${J.serv(est.serv).n} leva ${J.serv(est.serv).min} min.` : 'Escolha o serviço para ver os horários certos.';
+}
+$('#horas').addEventListener('click', e => { const b = e.target.closest('[data-h]'); if (!b || b.disabled) return; est.ini = +b.dataset.h; est.quem = b.dataset.q; marca('#horas', b); resumo(); proximo('#voce', false); });
+
+function marca(g, b) { document.querySelectorAll(g + ' [aria-pressed]').forEach(x => x.setAttribute('aria-pressed', x === b)); }
+function proximo(sel, pular) { if (!pular) setTimeout(() => document.querySelector(sel).scrollIntoView({ behavior: 'smooth', block: 'start' }), 180); }
+
+// ---------- resumo e confirmação ----------
+const falta = () => !est.serv ? ['#servico', 'Escolher serviço'] : est.barb === undefined ? ['#barbeiro', 'Escolher barbeiro'] : !est.dia || est.ini === null ? ['#quando', 'Escolher horário'] : !$('#nome').value.trim() || $('#tel').value.replace(/\D/g, '').length < 8 ? ['#voce', 'Preencher dados'] : null;
+function resumo() {
+  const s = est.serv && J.serv(est.serv), f = falta();
+  $('#resumo-t').innerHTML = s
+    ? `<b>${s.n} · R$ ${s.p}</b><span>${est.dia && est.ini !== null ? `${diaTxt(est.dia, { weekday: 'short', day: 'numeric', month: 'short' })} às ${J.hora(est.ini)} com ${J.barb(est.quem).n}` : est.barb ? 'com ' + J.barb(est.barb).n : `${s.min} min`}</span>`
+    : '<b>Monte seu horário</b><span>Leva menos de 30 segundos</span>';
+  $('#confirmar').textContent = f ? f[1] : 'Confirmar horário';
+}
+['#nome', '#tel'].forEach(s => $(s).addEventListener('input', resumo));
+$('#confirmar').addEventListener('click', () => {
+  const f = falta();
+  if (f) { document.querySelector(f[0]).scrollIntoView({ behavior: 'smooth' }); if (f[0] === '#voce') setTimeout(() => (!$('#nome').value.trim() ? $('#nome') : $('#tel')).focus(), 400); return; }
+  if (!J.livre(est.dia, est.quem, est.ini, dur())) { NT.toast('Esse horário acabou de ser ocupado. Escolha outro.'); est.ini = null; horas(); resumo(); return; }
+  const s = J.serv(est.serv);
+  const a = J.salvar({ data: est.dia, ini: est.ini, dur: dur(), barbeiro: est.quem, servicos: [s.id], total: s.p, nome: $('#nome').value.trim(), tel: $('#tel').value.trim() });
+  try { localStorage.setItem('juniors-cliente', JSON.stringify({ nome: a.nome, tel: a.tel })); } catch (e) {}
+  confirmado(a);
+  est.ini = null; horas(); resumo(); meus();
+});
+
+function msg(a) {
+  return [`*Novo agendamento — ${J.cfg.nome}*`, '', `${J.serv(a.servicos[0]).n} · R$ ${a.total}`, `${diaTxt(a.data)} às ${J.hora(a.ini)}`, `Barbeiro: ${J.barb(a.barbeiro).n}`, `Cliente: ${a.nome} · ${a.tel}`, `Código: ${a.cod}`].join('\n');
+}
+function confirmado(a) {
+  $('#ticket').innerHTML = `
+    <div class="ok-ic" aria-hidden="true">✓</div>
+    <h2 id="t-ok">Horário marcado</h2>
+    <p class="sub2">A gente te espera, ${NT.esc(a.nome.split(' ')[0])}. Chegue 5 minutos antes.</p>
+    <div class="bilhete">
+      <div class="top"><span class="h">${J.hora(a.ini)}</span><span class="d">${diaTxt(a.data)}</span></div>
+      <div class="corpo">
+        <div><small>Serviço</small><b>${J.serv(a.servicos[0]).n}</b></div>
+        <div><small>Barbeiro</small><b>${J.barb(a.barbeiro).n}</b></div>
+        <div><small>Valor</small><b>R$ ${a.total}</b></div>
+        <div><small>Código</small><span class="cod">${a.cod}</span></div>
+      </div>
+    </div>
+    <div class="bts">
+      <button class="bt" id="b-ics">Adicionar à minha agenda</button>
+      <button class="bt sec" id="b-wa">Avisar a barbearia no WhatsApp</button>
+      <button class="bt sec" id="b-ok">Fechar</button>
+    </div>`;
+  $('#modal').classList.add('on');
+  $('#b-ics').onclick = () => J.ics(a);
+  $('#b-wa').onclick = () => NT.wa(msg(a));
+  $('#b-ok').onclick = fechar;
+  setTimeout(() => $('#b-ics').focus(), 300);
+}
+const fechar = () => $('#modal').classList.remove('on');
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') fechar(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
+
+// ---------- meus horários ----------
+function meus() {
+  const agora = J.chave(new Date());
+  const l = J.meus().filter(a => !a.cancelado && a.data >= agora).sort((x, y) => (x.data + x.ini).localeCompare(y.data + y.ini));
+  $('#meus').hidden = !l.length; $('#ver-meus').hidden = !l.length;
+  $('#lista-meus').innerHTML = l.map(a => `
+    <div class="reserva"><span class="q">${J.hora(a.ini)}</span>
+      <span class="t"><b>${J.serv(a.servicos[0]).n} com ${J.barb(a.barbeiro).n}</b>${diaTxt(a.data)} · código ${a.cod}</span>
+      <button data-c="${a.id}">Cancelar</button></div>`).join('');
+}
+$('#lista-meus').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; J.cancelar(b.dataset.c); meus(); horas(); NT.toast('Horário cancelado'); });
+
+// ---------- próximo horário livre ----------
+function prox() {
+  for (const d of dias) {
+    const k = J.chave(d), h = J.horarios(k, null, 30).find(x => x.barbeiro);
+    if (h) { $('#prox span').innerHTML = `Próximo horário livre: <b>${d.getDate() === hoje.getDate() ? 'hoje' : diaTxt(k, { weekday: 'long' })}, ${J.hora(h.ini)}</b> com ${J.barb(h.barbeiro).n}`; return; }
+  }
+}
+
+// dados do cliente que já agendou neste aparelho
+try { const c = JSON.parse(localStorage.getItem('juniors-cliente')); if (c) { $('#nome').value = c.nome; $('#tel').value = c.tel; } } catch (e) {}
+const primeiroAberto = dias.find(d => J.cfg.horario(d));
+$(`[data-d="${J.chave(primeiroAberto)}"]`).click();
+prox(); meus(); resumo();
+</script>
+</body>
+</html>
